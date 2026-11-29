@@ -29,7 +29,7 @@ h1::after{content:"";display:block;width:64px;height:4px;background:var(--naranj
 h2{font-size:26px;margin:44px 0 14px}
 h3{font-size:20px;margin:28px 0 8px}
 p,li{max-width:68ch}
-code{font:500 .85em var(--mono);background:var(--arena);border:1px solid var(--linea);border-radius:4px;padding:1px 5px}
+code{font:500 .85em var(--mono);overflow-wrap:anywhere;background:var(--arena);border:1px solid var(--linea);border-radius:4px;padding:1px 5px}
 pre{background:var(--arena);border:1px solid var(--linea);border-radius:4px;padding:12px;overflow-x:auto}
 pre code{border:0;padding:0}
 hr{border:0;border-top:1px solid var(--linea);margin:32px 0}
@@ -55,7 +55,7 @@ th{background:var(--arena);font-weight:600}
 .portada td:first-child a:focus-visible::after{outline:2px solid var(--petroleo);outline-offset:2px}
 .portada td:nth-child(2){color:var(--grafito);flex:1}
 .portada td:last-child{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--naranja-tostado);background:var(--naranja-suave);border-radius:4px;padding:4px 8px;align-self:flex-start}
-.portada td:first-child::after{content:"Abrir la clase →";display:block;margin-top:10px;font:600 15px var(--sans);color:var(--naranja-tostado);order:9}
+.portada tr::after{content:"Abrir la clase →";font:600 15px var(--sans);color:var(--naranja-tostado)}
 
 /* Pie */
 .pie{border-top:1px solid var(--linea);background:var(--arena)}
