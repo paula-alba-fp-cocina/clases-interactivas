@@ -10,7 +10,7 @@ Todo lo relacionado con el proyecto, esté en la carpeta o fuera. Al añadir, mo
 |---|---|---|---|
 | Recurso de iamasiva.co sobre clases interactivas con Claude | Origen de la idea | https://iamasiva.co/ver-recurso.html?r=clases-interactivas-claude | Idea de partida del proyecto [VERIFICAR qué partes se tomaron] |
 | Web pública (portada) | Web | https://paula-alba-fp-cocina.github.io/clases-interactivas/ | Enlace único para Classroom: lista de clases en tarjetas |
-| Repositorio | GitHub | https://github.com/paula-alba-fp-cocina/clases-interactivas (público) | Copia pública de todo menos lo de `.gitignore` |
+| Repositorio | GitHub | https://github.com/paula-alba-fp-cocina/clases-interactivas (público) | Copia pública de todo menos lo de `.gitignore`. Etiquetas: `cifp-cartagena`, `fp-hosteleria`, `claude-code`, `cfgm-cocina`, `pasteleria`, `clase-interactiva` |
 | Carpeta del proyecto | Drive | `Mi unidad/[4] 🤖 INTELIGENCIA ARTIFICIAL〚GoogleDrive〛/🤖 [PROJECTS]/🤖[project]Clases Interactivas con voz en Claude Code[CLAUDE-CODE]/` | Original de todo; desde aquí se sube a GitHub |
 | `CLAUDE.md` | Archivo | Raíz | Instrucciones que Claude Code lee solo |
 | `FICHA.md` | Archivo | Raíz | Esta ficha: mapa, clases, voz, publicación y cambios |
@@ -111,6 +111,7 @@ Formato del guion de niveles: líneas `N. texto *[animación]*`; preguntas `**Pr
 | 2026-11-29 | Portada con diseño CIFP: `_layouts/default.html`, `assets/portada.css`, logo y `_config.yml`; la tabla del README se ve como tarjetas | Portada más visual que se actualiza sola |
 | 2026-11-29 | «Piezas», «Material de base» y «Origen de la idea» unidos en «Mapa del proyecto» (versión anterior: `versiones/FICHA_2026-11-29.md`) | Tener todo localizado en una sola tabla |
 | 2026-11-29 | Pie de la web: «CIFP de Hostelería y Turismo de Cartagena · Departamento de Hostelería y Turismo · Prof.ª Paula de Alba Sabater» | Petición de Paula |
+| 2026-11-29 | Etiquetas del repositorio añadidas; norma de etiquetas en `~/.claude/CLAUDE.md` | Petición de Paula |
 
 ## Pendiente
 
