@@ -12,7 +12,7 @@ Fuente de verdad del proyecto: piezas, rutas, enlaces, voz y publicación. Claud
 
 | Carpeta (`clases/…`) | Qué es | Módulo | Audio | Estado | Enlace público |
 |---|---|---|---|---|---|
-| `masas-batidas-laboratorio/` | Laboratorio del bizcocho: estaciones que siguen las burbujas de aire (batido, mezcla, horno) | Procesos básicos de pastelería y repostería | MP3 sueltos en `audio/`, guion en `guiones.txt` (`id|texto`), velocidad 1.22 | publicada | https://paula-alba-fp-cocina.github.io/clases-interactivas/clases/masas-batidas-laboratorio/ |
+| `masas-batidas-laboratorio/` | Laboratorio de Masas Batidas (antes «Laboratorio del bizcocho»): estaciones que siguen las burbujas de aire (batido, mezcla, horno) | Procesos básicos de pastelería y repostería | MP3 sueltos en `audio/`, guion en `guiones.txt` (`id|texto`), velocidad 1.22 | publicada | https://paula-alba-fp-cocina.github.io/clases-interactivas/clases/masas-batidas-laboratorio/ |
 | `masas-batidas-niveles/` | Clase de 3 niveles: espuma, horno y un reto con simulador; 10 preguntas con pistas animadas (unos 5 min) | Procesos básicos de pastelería y repostería | 86 MP3 dentro del `index.html`, guion en `guion.md`, velocidad 1.22 | publicada | https://paula-alba-fp-cocina.github.io/clases-interactivas/clases/masas-batidas-niveles/ |
 
 Estados: borrador · revisada · publicada.
@@ -70,7 +70,7 @@ Formato del guion de niveles: líneas `N. texto *[animación]*`; preguntas `**Pr
 
 ## Cómo se publica
 
-- Cuenta de GitHub: `paula-alba-fp-cocina` (antes `pauladealba-chef`; `gh` aún la muestra con el nombre antiguo). [VERIFICAR con Paula que el cambio de nombre fue suyo]
+- Cuenta de GitHub: `paula-alba-fp-cocina` (Paula la renombró desde `pauladealba-chef`; `gh auth status` aún muestra el nombre antiguo, pero funciona).
 - `gh` en `~/.local/bin/gh` (llamarlo con la ruta completa), autenticado por HTTPS.
 - GitHub Pages gratis exige repositorio **público**: todo lo que se suba lo puede ver cualquiera. Lo personal queda fuera con `.gitignore`.
 - Repositorio creado el 2026-11-29; Pages publica la rama `main`, carpeta raíz. Tarda 1–2 minutos en actualizarse tras cada subida.
@@ -103,6 +103,7 @@ Formato del guion de niveles: líneas `N. texto *[animación]*`; preguntas `**Pr
 | 2026-11-29 | `.claude/launch.json` a la papelera de Drive | Ya no servía |
 | 2026-11-29 | `README.md` como portada; publicado en GitHub Pages | Un enlace único para Classroom |
 | 2026-11-29 | Sección «Origen de la idea» y norma general en `~/.claude/CLAUDE.md`: todo proyecto lleva `FICHA.md` | Petición de Paula |
+| 2026-11-29 | Título del Laboratorio en pantalla: «Laboratorio de Masas Batidas» (la voz de bienvenida y despedida aún dice «laboratorio del bizcocho») | Petición de Paula |
 
 ## Pendiente
 

@@ -8,7 +8,7 @@ Páginas web interactivas con voz para ver procesos de cocina y pastelería que 
 
 | Clase | Qué vas a hacer | Módulo |
 |---|---|---|
-| [Laboratorio del bizcocho](clases/masas-batidas-laboratorio/) | Seguir a las burbujas de aire desde el batido hasta el horno y diagnosticar bizcochos fallidos (10–15 min) | Procesos básicos de pastelería y repostería |
+| [Laboratorio de Masas Batidas](clases/masas-batidas-laboratorio/) | Seguir a las burbujas de aire desde el batido hasta el horno y diagnosticar bizcochos fallidos (10–15 min) | Procesos básicos de pastelería y repostería |
 | [Masas batidas en tres niveles](clases/masas-batidas-niveles/) | Entender cómo se forma y se estabiliza la espuma, qué pasa en el horno y superar un reto con simulador (unos 5 min) | Procesos básicos de pastelería y repostería |
 
 Consejo: usa auriculares si estás en clase. Si prefieres no escuchar, todas las clases tienen subtítulos.
