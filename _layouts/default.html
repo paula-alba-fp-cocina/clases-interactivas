@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Plantilla de diseño de la web. El contenido de la portada se escribe en README.md;
+     este archivo solo pone la cabecera, el pie y los estilos (assets/portada.css). -->
+<html lang="{{ site.lang | default: 'es' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.url == '/' %}{{ site.title }}{% else %}{{ page.title | default: site.title }} · {{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="icon" href="{{ '/assets/logo-cifp-color.png' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/portada.css' | relative_url }}">
+</head>
+<body class="{% if page.url == '/' %}portada{% else %}interior{% endif %}">
+<header class="cab">
+  <div class="cab__in">
+    <a class="cab__logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo-cifp-color.png' | relative_url }}" alt="CIFP Hostelería y Turismo de Cartagena" width="120" height="120"></a>
+    <div class="cab__txt">
+      <span class="etq">CFGM Cocina y Gastronomía</span>
+      <p class="cab__centro">CIFP de Hostelería y Turismo de Cartagena</p>
+    </div>
+  </div>
+</header>
+<main class="contenido">
+{{ content }}
+</main>
+<footer class="pie">
+  <div class="pie__in">
+    <p>CIFP de Hostelería y Turismo de Cartagena · Departamento de Hostelería</p>
+    <p><a href="https://github.com/paula-alba-fp-cocina/clases-interactivas">Ver los archivos del proyecto en GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>

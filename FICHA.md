@@ -1,12 +1,42 @@
 # Ficha · Clases interactivas con voz
 
-Fuente de verdad del proyecto: piezas, rutas, enlaces, voz y publicación. Claude la consulta antes de dar un enlace o un comando y la actualiza al final de cada chat con cambios.
+Fuente de verdad del proyecto: dónde está cada cosa, de dónde sale la idea, clases, voz y publicación. Claude la consulta antes de dar un enlace o un comando y la actualiza al final de cada chat con cambios.
 
-## Origen de la idea
+## Mapa del proyecto
 
-| Recurso | Enlace | Qué se tomó |
-|---|---|---|
-| Recurso de iamasiva.co sobre clases interactivas con Claude | https://iamasiva.co/ver-recurso.html?r=clases-interactivas-claude | Idea de partida del proyecto, indicada por Paula [VERIFICAR qué partes se tomaron] |
+Todo lo relacionado con el proyecto, esté en la carpeta o fuera. Al añadir, mover o renombrar algo, se actualiza esta tabla.
+
+| Qué es | Tipo | Dónde está / enlace | Para qué sirve |
+|---|---|---|---|
+| Recurso de iamasiva.co sobre clases interactivas con Claude | Origen de la idea | https://iamasiva.co/ver-recurso.html?r=clases-interactivas-claude | Idea de partida del proyecto [VERIFICAR qué partes se tomaron] |
+| Web pública (portada) | Web | https://paula-alba-fp-cocina.github.io/clases-interactivas/ | Enlace único para Classroom: lista de clases en tarjetas |
+| Repositorio | GitHub | https://github.com/paula-alba-fp-cocina/clases-interactivas (público) | Copia pública de todo menos lo de `.gitignore` |
+| Carpeta del proyecto | Drive | `Mi unidad/[4] 🤖 INTELIGENCIA ARTIFICIAL〚GoogleDrive〛/🤖 [PROJECTS]/🤖[project]Clases Interactivas con voz en Claude Code[CLAUDE-CODE]/` | Original de todo; desde aquí se sube a GitHub |
+| `CLAUDE.md` | Archivo | Raíz | Instrucciones que Claude Code lee solo |
+| `FICHA.md` | Archivo | Raíz | Esta ficha: mapa, clases, voz, publicación y cambios |
+| `README.md` | Archivo | Raíz | Contenido de la portada; cada fila de su tabla es una tarjeta |
+| `_layouts/default.html` | Archivo (diseño) | Raíz | Cabecera, pie y estructura de la portada y de las páginas `.md` |
+| `assets/portada.css` | Archivo (diseño) | Raíz | Colores, letras y tarjetas con la identidad del CIFP |
+| `assets/logo-cifp-color.png` | Imagen | Raíz | Logo del CIFP (de la skill `marca-cifp`) |
+| `_config.yml` | Archivo | Raíz | Título, descripción e idioma de la web |
+| `.gitignore` | Archivo | Raíz | Lo que no se sube: `conversaciones/`, `.claude/`, `prueba.mp3`, `.DS_Store` |
+| `.git/` | Carpeta oculta | Raíz | Historial de Git; no tocar ni mover |
+| `clases/` | Carpeta | Raíz | Una carpeta por clase (detalle en «Clases») |
+| `herramientas/` | Carpeta | Raíz | Programas para generar audio y montar clases (detalle en «Herramientas») |
+| `muestras-voz/` | Carpeta | Raíz | Comparativa de voces y velocidades |
+| `versiones/` | Carpeta | Raíz | Clases, guiones, fichas e instrucciones superados, con fecha |
+| `conversaciones/` | Carpeta (solo Drive) | Raíz | Chats exportados: `.md` legible + `.zip` original. No se sube a GitHub |
+| `prueba.mp3` | Audio (solo Drive) | Raíz | Primera prueba de voz (`es_MX-claude-high`) |
+| Motor de voz Piper + FFmpeg | Programa (este Mac) | `~/voz-clases/` (fuera de Drive); voces en `~/voz-clases/voces/` | Genera los audios sin servicios externos |
+| `gh` (GitHub CLI) | Programa (este Mac) | `~/.local/bin/gh` | Publicar en GitHub |
+| UT 5 Procesos de elaboración de masas batidas (PDF, Proyecto ARCE) | Material de base (Drive) | https://drive.google.com/file/d/1hlJtpU4T7Vg6uh0396MKLEQeYAWQqLZO/view | Contenido técnico de masas batidas |
+| UT 2 Masas batidas y esponjadas (.pptx, 60 MB) | Material de base (Drive) | https://docs.google.com/presentation/d/17ob7EmzpYmgKoGl4zj1R-cTAADU64Grz/edit | Contenido técnico de masas batidas |
+| Vídeo Masas batidas o esponjadas (.mp4) | Material de base (Drive) | https://drive.google.com/file/d/1NPQ4uYZ2pfDAxDrFofPrJhwsQrQF9wmb/view | Contenido técnico de masas batidas |
+| UT 2 Masas batidas, escaldadas y hojaldradas (PDF) | Material de base (Drive) | https://drive.google.com/file/d/0BzkiqB-GEteFMUY4dDVQeGFRYzQ/view | Contenido técnico de masas batidas |
+| UT2 Masas batidas o esponjadas (.docx, curso 21/22) | Material de base (Drive) | https://docs.google.com/document/d/1frGBoJtTkgPXJJEP7iWhIkruztuPplSn/edit | Contenido técnico de masas batidas |
+| Guía de Experimentos STEM para CFGM Cocina y Gastronomía | Ideas (Drive) | https://docs.google.com/document/d/1DVsowgvxZcd2mDu8sSbr14obn6FGU3Zw09lij4YuDQE/edit | Ideas para nuevas clases |
+
+Los enlaces de Drive solo los abre quien tenga permiso, aunque esta ficha sea pública en GitHub.
 
 ## Clases
 
@@ -17,29 +47,11 @@ Fuente de verdad del proyecto: piezas, rutas, enlaces, voz y publicación. Claud
 
 Estados: borrador · revisada · publicada.
 
-## Piezas
-
-| Pieza | Dónde | Para qué |
-|---|---|---|
-| Carpeta del proyecto | Drive: `Mi unidad/[4] 🤖 INTELIGENCIA ARTIFICIAL〚GoogleDrive〛/🤖 [PROJECTS]/🤖[project]Clases Interactivas con voz en Claude Code[CLAUDE-CODE]/` | Todo el proyecto |
-| `CLAUDE.md` | Raíz | Instrucciones que Claude Code lee solo |
-| `README.md` | Raíz | Portada pública: GitHub Pages la convierte en la página de inicio con la lista de clases. Añadir cada clase nueva |
-| `clases/` | Raíz | Una carpeta por clase; es lo que ve el alumnado |
-| `herramientas/` | Raíz | Programas para generar audio y montar clases (ver abajo) |
-| `muestras-voz/` | Raíz | Comparativa de voces y velocidades |
-| `versiones/` | Raíz | Clases, guiones e instrucciones superados, con fecha |
-| `conversaciones/` | Raíz | Chats exportados: `.md` legible + `.zip` original. **No se sube a GitHub** |
-| `.gitignore` | Raíz | Lo que no se sube: `conversaciones/`, `.claude/`, `prueba.mp3`, `.DS_Store` |
-| `.git/` | Raíz (oculta) | Historial de Git; no tocar ni mover |
-| Voz (Piper + FFmpeg) | `~/voz-clases/` (fuera de Drive) | Motor de voz y modelos en `~/voz-clases/voces/` |
-| Repositorio GitHub | https://github.com/paula-alba-fp-cocina/clases-interactivas (público) | Copia pública de todo menos lo de `.gitignore` |
-| Web pública | https://paula-alba-fp-cocina.github.io/clases-interactivas/ | Portada con la lista de clases; enlace para Classroom |
-
 ## Herramientas (`herramientas/`)
 
 | Archivo | Para qué | Uso (desde la raíz del proyecto) |
 |---|---|---|
-| `gen_audio.py` | Genera un MP3 por frase de un `guion.md` numerado, todos a −18 LUFS | `~/voz-clases/venv/bin/python herramientas/gen_audio.py clases/<tema>/guion.md <carpeta_audio> 1.08` (último número = velocidad) |
+| `gen_audio.py` | Genera un MP3 por frase de un `guion.md` numerado, todos a −18 LUFS | `~/voz-clases/venv/bin/python herramientas/gen_audio.py clases/<tema>/guion.md <carpeta_audio>` (velocidad 1.22 por defecto; se puede añadir otra al final) |
 | `build.py` | Monta un `index.html` único con el guion, las preguntas y los audios en base64 | `python3 herramientas/build.py clases/<tema>/guion.md herramientas/plantilla-clase.html <carpeta_audio> clases/<tema>/index.html` |
 | `plantilla-clase.html` | Motor y escenas SVG de la clase de niveles (las escenas son específicas de masas batidas) | Lo usa `build.py` |
 | `generar-audios.sh` | Genera los MP3 sueltos a partir de un `guiones.txt` (`id|texto`), velocidad 1.22 por defecto | `bash herramientas/generar-audios.sh clases/masas-batidas-laboratorio` |
@@ -59,15 +71,6 @@ Formato del guion de niveles: líneas `N. texto *[animación]*`; preguntas `**Pr
   ```
 - Otras voces instaladas (solo si Paula lo pide): `es_MX-claude-high`, `es_ES-davefx-medium`, `es_ES-sharvard-medium`.
 
-## Material de base (Google Drive, solo lectura; no se sube a GitHub)
-
-- UT 5 Procesos de elaboración de masas batidas (PDF, Proyecto ARCE): https://drive.google.com/file/d/1hlJtpU4T7Vg6uh0396MKLEQeYAWQqLZO/view
-- UT 2 Masas batidas y esponjadas (.pptx, 60 MB): https://docs.google.com/presentation/d/17ob7EmzpYmgKoGl4zj1R-cTAADU64Grz/edit
-- Vídeo Masas batidas o esponjadas (.mp4): https://drive.google.com/file/d/1NPQ4uYZ2pfDAxDrFofPrJhwsQrQF9wmb/view
-- UT 2 Masas batidas, escaldadas y hojaldradas (PDF): https://drive.google.com/file/d/0BzkiqB-GEteFMUY4dDVQeGFRYzQ/view
-- UT2 Masas batidas o esponjadas (.docx, curso 21/22): https://docs.google.com/document/d/1frGBoJtTkgPXJJEP7iWhIkruztuPplSn/edit
-- Guía de Experimentos STEM para CFGM Cocina y Gastronomía (ideas): https://docs.google.com/document/d/1DVsowgvxZcd2mDu8sSbr14obn6FGU3Zw09lij4YuDQE/edit
-
 ## Cómo se publica
 
 - Cuenta de GitHub: `paula-alba-fp-cocina` (Paula la renombró desde `pauladealba-chef`; `gh auth status` aún muestra el nombre antiguo, pero funciona).
@@ -78,7 +81,8 @@ Formato del guion de niveles: líneas `N. texto *[animación]*`; preguntas `**Pr
 - Para subir cambios (desde la raíz): `git add -A && git commit -m "Mensaje" && git push`. Claude lo hace cuando se lo pidas.
 - El repositorio está dentro de Google Drive: funciona, pero si Drive avisa de conflictos en `.git/`, decírselo a Claude antes de tocar nada.
 - Cada clase queda en `https://paula-alba-fp-cocina.github.io/clases-interactivas/clases/<carpeta>/`.
-- La portada es `README.md`: al añadir una clase, añadirla también a su tabla.
+- La portada: el contenido está en `README.md` (al añadir una clase, añadir una fila a su tabla) y el diseño en `_layouts/default.html` + `assets/portada.css`. GitHub junta las dos cosas al publicar.
+- El repositorio podría pasarse a privado, pero con la cuenta gratuita la web dejaría de funcionar: no cambiarlo.
 
 ## Normas de nombres
 
@@ -103,12 +107,14 @@ Formato del guion de niveles: líneas `N. texto *[animación]*`; preguntas `**Pr
 | 2026-11-29 | `.claude/launch.json` a la papelera de Drive | Ya no servía |
 | 2026-11-29 | `README.md` como portada; publicado en GitHub Pages | Un enlace único para Classroom |
 | 2026-11-29 | Sección «Origen de la idea» y norma general en `~/.claude/CLAUDE.md`: todo proyecto lleva `FICHA.md` | Petición de Paula |
-| 2026-11-29 | Título del Laboratorio en pantalla: «Laboratorio de Masas Batidas» (la voz de bienvenida y despedida aún dice «laboratorio del bizcocho») | Petición de Paula |
+| 2026-11-29 | Título del Laboratorio: «Laboratorio de Masas Batidas», en pantalla y en los audios de bienvenida y despedida | Petición de Paula |
+| 2026-11-29 | Portada con diseño CIFP: `_layouts/default.html`, `assets/portada.css`, logo y `_config.yml`; la tabla del README se ve como tarjetas | Portada más visual que se actualiza sola |
+| 2026-11-29 | «Piezas», «Material de base» y «Origen de la idea» unidos en «Mapa del proyecto» (versión anterior: `versiones/FICHA_2026-11-29.md`) | Tener todo localizado en una sola tabla |
 
 ## Pendiente
 
 - Aplicar la skill `marca-cifp` a `masas-batidas-niveles`.
-- El Laboratorio carga sus tipografías de Google Fonts: sin internet se ve con letra del sistema.
+- El Laboratorio y la portada cargan sus tipografías de Google Fonts: sin internet se ven con letra del sistema.
 
 ## Lecciones aprendidas
 

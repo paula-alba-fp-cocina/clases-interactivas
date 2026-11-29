@@ -1,10 +1,10 @@
 import json, os, re, subprocess, sys, wave
 
 # Uso: python gen_audio.py GUION.md CARPETA_AUDIO [VELOCIDAD]
-# VELOCIDAD = length_scale de Piper: 1.0 normal, 1.08 la del proyecto, más alto = más lento.
+# VELOCIDAD = length_scale de Piper: 1.0 normal, 1.22 la del proyecto, más alto = más lento.
 GUION = sys.argv[1]
 OUT = sys.argv[2]
-SPEED = float(sys.argv[3]) if len(sys.argv) > 3 else 1.08
+SPEED = float(sys.argv[3]) if len(sys.argv) > 3 else 1.22
 HOME = os.path.expanduser("~")
 FFMPEG = f"{HOME}/voz-clases/venv/bin/ffmpeg"
 MODEL = f"{HOME}/voz-clases/voces/es_AR-daniela-high.onnx"
