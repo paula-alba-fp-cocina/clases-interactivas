@@ -110,10 +110,11 @@ Formato del guion de niveles: líneas `N. texto *[animación]*`; preguntas `**Pr
 | 2026-11-29 | Título del Laboratorio: «Laboratorio de Masas Batidas», en pantalla y en los audios de bienvenida y despedida | Petición de Paula |
 | 2026-11-29 | Portada con diseño CIFP: `_layouts/default.html`, `assets/portada.css`, logo y `_config.yml`; la tabla del README se ve como tarjetas | Portada más visual que se actualiza sola |
 | 2026-11-29 | «Piezas», «Material de base» y «Origen de la idea» unidos en «Mapa del proyecto» (versión anterior: `versiones/FICHA_2026-11-29.md`) | Tener todo localizado en una sola tabla |
+| 2026-11-29 | Pie de la web: «CIFP de Hostelería y Turismo de Cartagena · Departamento de Hostelería y Turismo · Prof.ª Paula de Alba Sabater» | Petición de Paula |
 
 ## Pendiente
 
-- Aplicar la skill `marca-cifp` a `masas-batidas-niveles`.
+- Aplicar la skill `marca-cifp` a `masas-batidas-niveles`: aplazado por decisión de Paula (2026-11-29), retomar más adelante.
 - El Laboratorio y la portada cargan sus tipografías de Google Fonts: sin internet se ven con letra del sistema.
 
 ## Lecciones aprendidas
