@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio del bizcocho</title>
+<meta name="description" content="Guía interactiva con voz sobre los procesos físico-químicos de las masas batidas ligeras. CIFP Hostelería y Turismo de Cartagena.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--naranja-h:#D18D3C;--naranja-tostado:#9A5B1E;--naranja-suave:#F8EBDA;--petroleo:#1E4A55;--petroleo-suave:#E3ECEE;--grafito:#353535;--piedra:#6B6862;--arena:#F6F1E9;--linea:#E4DDD1;--blanco:#FFFFFF;
+--sans:"Source Sans 3",Arial,sans-serif;--serif:"Source Serif 4",Georgia,serif;--mono:"Source Code Pro",Consolas,monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blanco);color:var(--grafito);font:400 17px/1.5 var(--sans)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--linea);background:var(--blanco)}
+header .wrap{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
+header img{width:120px;height:120px;flex:none}
+.etq{display:inline-block;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:4px 8px;border-radius:4px;background:var(--petroleo-suave);color:var(--petroleo)}
+h1{font:600 28px/1.15 var(--serif);margin:8px 0 0}
+h1 em{font-style:normal;color:var(--naranja-tostado)}
+h2{font:600 22px/1.2 var(--serif);margin:0 0 4px}
+.filete{width:64px;height:4px;background:var(--naranja-h);margin:10px 0 0}
+p{margin:0 0 12px}
+.sub{color:var(--piedra)}
+nav{position:sticky;top:0;z-index:5;background:var(--blanco);border-bottom:1px solid var(--linea)}
+nav ol{list-style:none;margin:0 auto;padding:8px 16px;max-width:760px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+nav button{width:100%;border:1.5px solid var(--linea);background:var(--blanco);border-radius:4px;padding:6px 4px;font:600 13px/1.2 var(--sans);color:var(--piedra);cursor:pointer}
+nav button .n{display:block;font:500 11px/1 var(--mono);letter-spacing:.08em}
+nav button[aria-current="step"]{border-color:var(--naranja-tostado);color:var(--naranja-tostado);background:var(--naranja-suave)}
+nav button.hecho{color:var(--petroleo);border-color:var(--petroleo)}
+nav button:disabled{opacity:.45;cursor:not-allowed}
+main{padding:20px 0 40px}
+section[hidden]{display:none}
+.voz{display:flex;align-items:center;gap:10px;margin:14px 0;flex-wrap:wrap}
+.btn{font:600 16px/1 var(--sans);padding:12px 20px;border-radius:4px;border:1.5px solid var(--naranja-tostado);background:var(--naranja-tostado);color:var(--blanco);cursor:pointer;min-height:44px}
+.btn.sec{background:var(--blanco);color:var(--naranja-tostado)}
+.btn.pet{background:var(--blanco);color:var(--petroleo);border-color:var(--petroleo)}
+.btn[aria-pressed="true"]{background:var(--petroleo);border-color:var(--petroleo);color:var(--blanco)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:2px solid var(--petroleo);outline-offset:2px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--piedra);margin-left:auto}
+.toggle input{width:20px;height:20px;accent-color:var(--petroleo)}
+.lab{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:700px){.lab{grid-template-columns:300px 1fr}}
+.vaso{background:var(--arena);border:1px solid var(--linea);border-radius:6px;padding:12px;text-align:center}
+.vaso canvas{width:100%;max-width:276px;height:auto;display:block;margin:0 auto}
+.vaso .cap{font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--piedra);margin-top:6px}
+.panel{display:flex;flex-direction:column;gap:14px}
+.grupo{border:1px solid var(--linea);border-radius:6px;padding:12px}
+.grupo>.t{font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--petroleo);margin-bottom:8px}
+.fila{display:flex;gap:8px;flex-wrap:wrap}
+input[type=range]{width:100%;accent-color:var(--naranja-tostado);height:32px}
+.marcas{display:flex;justify-content:space-between;font-size:13px;color:var(--piedra)}
+.estado{border-left:4px solid var(--petroleo);background:var(--petroleo-suave);padding:10px 12px;border-radius:0 4px 4px 0;min-height:48px}
+.estado.alerta{border-left-color:var(--naranja-tostado);background:var(--naranja-suave)}
+.estado b{font-weight:600}
+.medidor{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:8px}
+.medidor span{font-size:13px;text-align:center;padding:4px;border-radius:4px;background:var(--arena);color:var(--piedra)}
+.medidor span.on{background:var(--petroleo);color:var(--blanco)}
+.fases{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.fases li{display:flex;gap:8px;align-items:flex-start;font-size:15px;color:var(--piedra)}
+.fases li::before{content:"○";color:var(--linea);font-weight:600}
+.fases li.on{color:var(--grafito)}
+.fases li.on::before{content:"●";color:var(--petroleo)}
+.sig{display:flex;justify-content:flex-end;margin-top:18px}
+.caso{border:1px solid var(--linea);border-radius:6px;padding:14px;margin-bottom:14px}
+.caso svg{width:100%;max-width:320px;display:block;margin:0 auto 10px;background:var(--arena);border-radius:4px}
+.opciones{display:grid;gap:8px}
+.opciones button{text-align:left;font:400 16px/1.3 var(--sans);padding:12px;border:1.5px solid var(--linea);border-radius:4px;background:var(--blanco);color:var(--grafito);cursor:pointer;min-height:44px}
+.opciones button.ok{border-color:var(--petroleo);background:var(--petroleo-suave)}
+.opciones button.ko{border-color:var(--naranja-tostado);background:var(--naranja-suave)}
+.expl{margin-top:10px;font-size:15px}
+.marcador{font:600 20px/1.2 var(--serif)}
+footer{border-top:1px solid var(--linea);padding:16px 0 28px;color:var(--piedra);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="logo-cifp.png" alt="CIFP Hostelería y Turismo de Cartagena">
+    <div>
+      <span class="etq">Procesos básicos de pastelería</span>
+      <h1>Laboratorio del <em>bizcocho</em></h1>
+      <div class="filete"></div>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Estaciones">
+  <ol>
+    <li><button data-ir="0" aria-current="step"><span class="n">00</span>Inicio</button></li>
+    <li><button data-ir="1"><span class="n">01</span>Batido</button></li>
+    <li><button data-ir="2" disabled><span class="n">02</span>Harina</button></li>
+    <li><button data-ir="3" disabled><span class="n">03</span>Horno</button></li>
+  </ol>
+</nav>
+
+<main class="wrap">
+
+<!-- INICIO -->
+<section data-est="0">
+  <span class="etq">Masas batidas · bizcocho ligero</span>
+  <h2 style="margin-top:10px">Las protagonistas invisibles: las burbujas</h2>
+  <p class="sub">Un bizcocho ligero es, sobre todo, aire atrapado. En este laboratorio verás al microscopio cómo se forman las burbujas al batir, cómo se rompen si mezclas mal y qué les pasa en el horno. Al final, diagnosticarás bizcochos fallidos.</p>
+  <div class="voz">
+    <button class="btn" data-audio="intro">▶ Escuchar la introducción</button>
+    <label class="toggle"><input type="checkbox" id="vozOn" checked> Voz activada</label>
+  </div>
+  <p class="sub" style="font-size:15px">Duración: 10–15 minutos. Usa auriculares si estás en clase.</p>
+  <div class="sig"><button class="btn" data-ir="1">Empezar: estación 1 →</button></div>
+</section>
+
+<!-- ESTACION 1 -->
+<section data-est="1" hidden>
+  <span class="etq">Estación 1</span>
+  <h2 style="margin-top:10px">El batido</h2>
+  <div class="voz"><button class="btn sec" data-audio="e1-intro">▶ Escuchar</button></div>
+  <div class="lab">
+    <div class="vaso"><canvas id="cv1" width="276" height="300"></canvas><div class="cap">Huevo + azúcar, ampliado</div></div>
+    <div class="panel">
+      <div class="grupo">
+        <div class="t">Temperatura de los huevos</div>
+        <div class="fila">
+          <button class="btn pet" id="hNevera" aria-pressed="false">De nevera (~5 °C)</button>
+          <button class="btn pet" id="hTemplado" aria-pressed="true">Templados (20–24 °C)</button>
+        </div>
+      </div>
+      <div class="grupo">
+        <div class="t">Tiempo de batido</div>
+        <input type="range" id="batido" min="0" max="100" value="0" aria-label="Tiempo de batido">
+        <div class="marcas"><span>Sin batir</span><span>Mucho tiempo</span></div>
+        <div class="medidor" aria-hidden="true"><span id="m1">Escaso</span><span id="m2">Punto</span><span id="m3">Exceso</span></div>
+      </div>
+      <div class="estado" id="st1" aria-live="polite">Arrastra el control para empezar a batir.</div>
+    </div>
+  </div>
+  <div class="sig"><button class="btn" id="sig1" data-ir="2" disabled>Siguiente: la harina →</button></div>
+</section>
+
+<!-- ESTACION 2 -->
+<section data-est="2" hidden>
+  <span class="etq">Estación 2</span>
+  <h2 style="margin-top:10px">Incorporar la harina</h2>
+  <div class="voz"><button class="btn sec" data-audio="e2-intro">▶ Escuchar</button></div>
+  <div class="lab">
+    <div class="vaso"><canvas id="cv2" width="276" height="300"></canvas><div class="cap">Batido + harina floja tamizada</div></div>
+    <div class="panel">
+      <div class="grupo">
+        <div class="t">¿Cómo mezclas la harina?</div>
+        <div class="fila">
+          <button class="btn pet" id="mEnv">Espátula, movimientos envolventes</button>
+          <button class="btn pet" id="mVar">Varillas, mezclando fuerte</button>
+        </div>
+      </div>
+      <div class="grupo">
+        <div class="t">Antes de hornear…</div>
+        <div class="fila">
+          <button class="btn sec" id="reposo" disabled>Dejar reposar 30 minutos</button>
+          <button class="btn sec" id="rein2">Volver a empezar</button>
+        </div>
+      </div>
+      <div class="estado" id="st2" aria-live="polite">Elige cómo vas a mezclar la harina.</div>
+    </div>
+  </div>
+  <div class="sig"><button class="btn" id="sig2" data-ir="3" disabled>Siguiente: el horno →</button></div>
+</section>
+
+<!-- ESTACION 3 -->
+<section data-est="3" hidden>
+  <span class="etq">Estación 3</span>
+  <h2 style="margin-top:10px">En el horno</h2>
+  <div class="voz"><button class="btn sec" data-audio="e3-intro">▶ Escuchar</button></div>
+  <div class="lab">
+    <div class="vaso"><canvas id="cv3" width="276" height="300"></canvas><div class="cap" id="cap3">Molde en el horno</div></div>
+    <div class="panel">
+      <div class="grupo">
+        <div class="t">Temperatura del horno</div>
+        <div class="fila">
+          <button class="btn pet" id="h180" aria-pressed="true">Moderado (≈180 °C)</button>
+          <button class="btn pet" id="h240" aria-pressed="false">Demasiado fuerte</button>
+        </div>
+      </div>
+      <div class="grupo">
+        <div class="t">Temperatura en el interior de la masa: <span id="tval">20</span> °C</div>
+        <input type="range" id="temp" min="20" max="100" value="20" aria-label="Temperatura en el interior de la masa">
+        <div class="marcas"><span>20 °C</span><span>≈60 °C</span><span>100 °C</span></div>
+      </div>
+      <ul class="fases" id="fases">
+        <li data-f="dilata">El aire de las burbujas se dilata</li>
+        <li data-f="vapor">A partir de ≈60 °C: el agua pasa a vapor y expande las burbujas</li>
+        <li data-f="cuaja">Coagulan las proteínas del huevo</li>
+        <li data-f="gelifica">El almidón se hincha y gelifica: estructura fijada</li>
+      </ul>
+      <div class="fila">
+        <button class="btn sec" id="puerta">Abrir la puerta del horno</button>
+        <button class="btn sec" id="rein3">Hornear otro</button>
+      </div>
+      <div class="estado" id="st3" aria-live="polite">Sube la temperatura poco a poco.</div>
+    </div>
+  </div>
+  <div class="sig"><button class="btn" id="sig3" data-ir="4" disabled>Siguiente: diagnóstico →</button></div>
+</section>
+
+<!-- ESTACION 4 -->
+<section data-est="4" hidden>
+  <span class="etq">Estación 4</span>
+  <h2 style="margin-top:10px">¿Qué le pasó a este bizcocho?</h2>
+  <div class="voz"><button class="btn sec" data-audio="e4-intro">▶ Escuchar</button></div>
+  <div id="casos"></div>
+  <div class="grupo" id="resumen" hidden>
+    <div class="marcador" id="marcador"></div>
+    <p class="sub" style="margin-top:8px">Idea clave: un bizcocho ligero es aire atrapado. Lo atrapamos al batir, lo protegemos al mezclar con suavidad, y el horno lo hace crecer y lo fija cuando cuaja el huevo y gelifica el almidón.</p>
+    <div class="fila"><button class="btn sec" data-audio="final">▶ Escuchar el resumen</button><button class="btn" id="otraVez">Repetir el laboratorio</button></div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">CIFP Hostelería y Turismo de Cartagena · CFGM Cocina y Gastronomía · Procesos básicos de pastelería y repostería · UT Masas batidas</div></footer>
+
+<script>
+(() => {
+/* ---------- Voz ---------- */
+const audio = new Audio();
+let vozOn = true;
+document.getElementById('vozOn').addEventListener('change', e => { vozOn = e.target.checked; if (!vozOn) audio.pause(); });
+function hablar(id){ if(!vozOn) return; audio.pause(); audio.src = 'audio/' + id + '.mp3'; audio.currentTime = 0; audio.play().catch(()=>{}); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-audio]'); if (b) hablar(b.dataset.audio); });
+
+/* ---------- Navegación ---------- */
+const secciones = [...document.querySelectorAll('section[data-est]')];
+const navBtns = [...document.querySelectorAll('nav button')];
+const desbloq = new Set([0,1]);
+function ir(n){
+  n = +n;
+  secciones.forEach(s => s.hidden = +s.dataset.est !== n);
+  navBtns.forEach(b => { const i = +b.dataset.ir; b.disabled = !desbloq.has(i); if (i === n) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
+  audio.pause();
+  window.scrollTo({top:0, behavior:'smooth'});
+  if (n === 3) dibujar3();
+  if (n === 4 && !casosHechos) montarCasos();
+}
+function desbloquear(n){ desbloq.add(n); const b = navBtns.find(x => +x.dataset.ir === n); if (b) b.disabled = false; }
+function marcarHecho(n){ const b = navBtns.find(x => +x.dataset.ir === n); if (b) b.classList.add('hecho'); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b && !b.disabled) { const n = +b.dataset.ir; if (n === 4) desbloquear4(); desbloquear(n); ir(n); } });
+function desbloquear4(){ if (!navBtns.find(x=>+x.dataset.ir===4)) { const li = document.createElement('li'); li.innerHTML = '<button data-ir="4"><span class="n">04</span>Diagnóstico</button>'; document.querySelector('nav ol').appendChild(li); document.querySelector('nav ol').style.gridTemplateColumns='repeat(5,1fr)'; navBtns.push(li.firstChild); } }
+
+/* ---------- Utilidades de dibujo ---------- */
+const C = {arena:'#F6F1E9', linea:'#E4DDD1', grafito:'#353535', piedra:'#6B6862', petroleo:'#1E4A55'};
+function rnd(seed){ let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function mezclaColor(a, b, t){ const p = h => [1,3,5].map(i => parseInt(h.substr(i,2),16)); const A=p(a),B=p(b); return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')+')'; }
+// Dibuja un recipiente con masa de altura h (0..1 del alto útil) y burbujas
+function recipiente(ctx, o){
+  const W = ctx.canvas.width, H = ctx.canvas.height;
+  ctx.clearRect(0,0,W,H);
+  const x0 = 28, x1 = W-28, yb = H-18, alto = H-40;
+  const yTop = yb - alto * o.h;
+  // masa
+  ctx.save();
+  ctx.beginPath();
+  if (o.hundido){ ctx.moveTo(x0,yb); ctx.lineTo(x0,yTop); ctx.quadraticCurveTo((x0+x1)/2, yTop + alto*o.hundido, x1, yTop); ctx.lineTo(x1,yb); }
+  else if (o.cupula){ ctx.moveTo(x0,yb); ctx.lineTo(x0,yTop+8); ctx.quadraticCurveTo((x0+x1)/2, yTop-14, x1, yTop+8); ctx.lineTo(x1,yb); }
+  else { ctx.rect(x0, yTop, x1-x0, yb-yTop); }
+  ctx.closePath();
+  ctx.fillStyle = o.color; ctx.fill();
+  ctx.clip();
+  if (o.corteza){ ctx.lineWidth = o.corteza; ctx.strokeStyle = o.colorCorteza || '#B57A3A'; ctx.stroke(); }
+  // crudo en el centro
+  if (o.crudo){ ctx.fillStyle = 'rgba(214,180,90,.55)'; ctx.beginPath(); ctx.ellipse((x0+x1)/2, (yTop+yb)/2+10, (x1-x0)*0.28, (yb-yTop)*0.28, 0, 0, 7); ctx.fill(); }
+  // harina
+  if (o.harina){ const r = rnd(7); ctx.fillStyle = 'rgba(255,255,255,.9)'; for (let i=0;i<o.harina;i++){ ctx.fillRect(x0 + r()*(x1-x0), yTop + r()*(yb-yTop), 2.2, 2.2); } }
+  // burbujas
+  const r = rnd(o.semilla || 11);
+  for (let i=0;i<o.n;i++){
+    const irr = 1 + (r()-0.5) * 2 * (o.irregular||0);
+    const rad = Math.max(1.2, o.tam * irr * (0.6 + r()*0.8));
+    const bx = x0 + 6 + r()*(x1-x0-12), by = yTop + 6 + r()*(yb-yTop-12);
+    if (o.rotas && r() < o.rotas){ // burbuja rota: arco abierto
+      ctx.strokeStyle = 'rgba(53,53,53,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(bx,by,rad,0.4,2.4); ctx.stroke(); continue; }
+    ctx.beginPath(); ctx.arc(bx, by, rad, 0, 7);
+    ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(53,53,53,.28)'; ctx.lineWidth = 1; ctx.stroke();
+  }
+  ctx.restore();
+  // recipiente
+  ctx.strokeStyle = C.piedra; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0-4, 16); ctx.lineTo(x0-4, yb+4); ctx.lineTo(x1+4, yb+4); ctx.lineTo(x1+4, 16); ctx.stroke();
+  // marcas de volumen
+  ctx.fillStyle = C.piedra; ctx.font = '500 11px "Source Code Pro", monospace';
+  if (o.marcas){ [1,2,3].forEach(k => { const y = yb - alto * (k/3.2); ctx.fillRect(x1+4, y, 8, 1.5); ctx.fillText('×'+k, x1-14, y-3); }); }
+}
+
+/* ---------- Estación 1: batido ---------- */
+const cv1 = document.getElementById('cv1').getContext('2d');
+let frio = false, etapa1 = null, alcanzado1 = false;
+const sl = document.getElementById('batido'), st1 = document.getElementById('st1');
+function efectivo(){ return +sl.value * (frio ? 0.6 : 1); }
+function etapa(e){ return e < 45 ? 'escaso' : (e <= 80 ? 'correcto' : 'exceso'); }
+function dibujar1(){
+  const e = efectivo(), s = etapa(e);
+  const vol = 1 + 2 * Math.min(e, 62) / 62; // hasta triplicar
+  const h = 0.3 * vol - (s === 'exceso' ? (e-80)/100*0.25 : 0);
+  recipiente(cv1, { h, n: Math.round(8 + Math.min(e,80) * 1.6), tam: s==='exceso' ? 5 + (e-80)*0.35 : 2.6 + e*0.012,
+    irregular: s==='exceso' ? 0.9 : 0.15, rotas: s==='exceso' ? (e-80)/60 : 0,
+    color: mezclaColor('#E9B949', '#F5E6BE', Math.min(e,70)/70), marcas: true });
+  ['m1','m2','m3'].forEach((id,i) => document.getElementById(id).classList.toggle('on', ['escaso','correcto','exceso'][i] === s && e > 0));
+  return s;
+}
+function textoEstado1(s){
+  const t = {escaso:'<b>Batido escaso.</b> El huevo aún no ha esponjado: si añades la harina ahora, saldrá apelmazado.',
+    correcto:'<b>Punto correcto.</b> Ha triplicado su volumen, más claro y espeso; al levantar las varillas deja un cordón. Burbujas pequeñas y uniformes.',
+    exceso:'<b>Exceso de batido.</b> Las burbujas se hacen grandes e irregulares y la espuma pierde estabilidad.'};
+  st1.innerHTML = (frio && s==='escaso' && +sl.value>40 ? '<b>Huevos fríos:</b> montan más despacio. ' : '') + t[s];
+  st1.classList.toggle('alerta', s !== 'correcto');
+}
+sl.addEventListener('input', () => { const s = dibujar1(); textoEstado1(s); });
+sl.addEventListener('change', () => {
+  const s = etapa(efectivo());
+  if (+sl.value === 0) return;
+  if (s !== etapa1){ etapa1 = s; hablar('e1-' + s); }
+  if (s === 'correcto' && !alcanzado1){ alcanzado1 = true; document.getElementById('sig1').disabled = false; desbloquear(2); marcarHecho(1); }
+});
+function setFrio(v){ frio = v; document.getElementById('hNevera').setAttribute('aria-pressed', v); document.getElementById('hTemplado').setAttribute('aria-pressed', !v); etapa1 = null; const s = dibujar1(); if (+sl.value>0) textoEstado1(s); if (v) hablar('e1-frio'); }
+document.getElementById('hNevera').onclick = () => setFrio(true);
+document.getElementById('hTemplado').onclick = () => setFrio(false);
+dibujar1();
+
+/* ---------- Estación 2: harina ---------- */
+const cv2 = document.getElementById('cv2').getContext('2d'), st2 = document.getElementById('st2');
+let est2 = {modo:null, reposo:false};
+function dibujar2(prog = 1){
+  const base = {h: 0.9, n: 130, tam: 3.2, irregular: 0.15, color:'#F2DDA6', harina: 0, marcas: true};
+  if (est2.modo === 'env'){ base.harina = 160*prog; base.rotas = 0.12*prog; base.h = 0.9 - 0.06*prog; }
+  if (est2.modo === 'var'){ base.harina = 160*prog; base.rotas = 0.7*prog; base.h = 0.9 - 0.42*prog; base.color = mezclaColor('#F2DDA6','#E9CF8C',prog); }
+  if (est2.reposo){ base.rotas = Math.min(0.85,(base.rotas||0) + 0.45*prog); base.h -= 0.22*prog; }
+  recipiente(cv2, base);
+}
+function animar(fn, ms = 1400){ const t0 = performance.now(); return new Promise(res => { const paso = t => { const p = Math.min(1,(t-t0)/ms); fn(p); p<1 ? requestAnimationFrame(paso) : res(); }; requestAnimationFrame(paso); }); }
+function mezclar(modo){
+  est2 = {modo, reposo:false};
+  document.getElementById('mEnv').setAttribute('aria-pressed', modo==='env'); document.getElementById('mVar').setAttribute('aria-pressed', modo==='var');
+  document.getElementById('reposo').disabled = false;
+  hablar(modo === 'env' ? 'e2-envolvente' : 'e2-varillas');
+  animar(p => dibujar2(p));
+  st2.innerHTML = modo==='env' ? '<b>Bien.</b> La harina se reparte y la mayoría de las burbujas sobreviven.' : '<b>Se rompen las celdillas.</b> El aire escapa: tenemos un amasado de huevos y harina, no un esponjado.';
+  st2.classList.toggle('alerta', modo==='var');
+  document.getElementById('sig2').disabled = false; desbloquear(3); marcarHecho(2);
+}
+document.getElementById('mEnv').onclick = () => mezclar('env');
+document.getElementById('mVar').onclick = () => mezclar('var');
+document.getElementById('reposo').onclick = () => { if (est2.reposo) return; est2.reposo = true; hablar('e2-reposo'); animar(p => recipienteReposo(p), 1800); st2.innerHTML = '<b>Reposo excesivo.</b> Por el peso de la harina, el aire se escapa. La cocción no puede esperar.'; st2.classList.add('alerta'); };
+function recipienteReposo(p){ const env = est2.modo==='env'; recipiente(cv2,{h:(env?0.84:0.48)-0.22*p, n:130, tam:3.2, irregular:0.15, color:'#F2DDA6', harina:160, rotas:Math.min(0.9,(env?0.12:0.7)+0.45*p), marcas:true}); }
+document.getElementById('rein2').onclick = () => { est2 = {modo:null, reposo:false}; ['mEnv','mVar'].forEach(id => document.getElementById(id).setAttribute('aria-pressed', false)); document.getElementById('reposo').disabled = true; st2.textContent = 'Elige cómo vas a mezclar la harina.'; st2.classList.remove('alerta'); dibujar2(); };
+dibujar2();
+
+/* ---------- Estación 3: horno ---------- */
+const cv3 = document.getElementById('cv3').getContext('2d'), st3 = document.getElementById('st3');
+const tsl = document.getElementById('temp');
+let fuerte = false, hundido = false, dichas = new Set(), hecho3 = false;
+function fase(t){ return t < 60 ? 'dilata' : t < 72 ? 'vapor' : t < 85 ? 'cuaja' : 'gelifica'; }
+function dibujar3(hund = 0){
+  const t = +tsl.value, f = (t-20)/80;
+  let h = 0.45 + 0.4 * Math.min(1, f*1.25);
+  const o = {h, n: 120, tam: 3 + f*3.5, irregular: 0.2, color: mezclaColor('#F2DDA6','#EBCB86', f), marcas:false, cupula: t>60 && !hundido, semilla: 5};
+  if (t >= 85 && !fuerte) o.corteza = 6;
+  if (fuerte && t > 40){ o.corteza = 4 + Math.min(14,(t-40)*0.5); o.colorCorteza = mezclaColor('#B57A3A','#5E3714', Math.min(1,(t-40)/40)); o.crudo = true; o.cupula = false; }
+  if (hundido){ o.h = h - 0.18*hund; o.hundido = 0.28*hund; o.rotas = 0.5*hund; o.cupula = false; }
+  recipiente(cv3, o);
+}
+function actualizarFases(){
+  const t = +tsl.value; document.getElementById('tval').textContent = t;
+  const orden = ['dilata','vapor','cuaja','gelifica'], idx = orden.indexOf(fase(t));
+  document.querySelectorAll('#fases li').forEach(li => li.classList.toggle('on', !fuerte && !hundido && t > 22 && orden.indexOf(li.dataset.f) <= idx));
+  if (!fuerte && !hundido){
+    const txt = {dilata:'El aire de las celdillas se dilata con el calor: la masa empieza a crecer.', vapor:'<b>≈60 °C:</b> el agua pasa a vapor y expande aún más las burbujas.', cuaja:'Las proteínas del huevo <b>coagulan</b> alrededor de cada burbuja.', gelifica:'El almidón se hincha y <b>gelifica</b>. Estructura fijada: bizcocho listo.'};
+    st3.innerHTML = t > 22 ? txt[fase(t)] : 'Sube la temperatura poco a poco.'; st3.classList.remove('alerta');
+  }
+}
+tsl.addEventListener('input', () => { if (hundido) { tsl.value = tsl.dataset.fijo; return; } actualizarFases(); dibujar3(); });
+tsl.addEventListener('change', () => {
+  if (hundido) return;
+  const t = +tsl.value;
+  if (fuerte && t > 45){ if (!dichas.has('fuerte')){ dichas.add('fuerte'); hablar('e3-fuerte'); st3.innerHTML = '<b>Horno demasiado fuerte.</b> Se dora por fuera y queda crudo por dentro: al sacarlo, se bajará.'; st3.classList.add('alerta'); document.getElementById('cap3').textContent = 'Corte: dorado fuera, crudo dentro'; completar3(); } return; }
+  const f = fase(t); if (t > 22 && !dichas.has(f)){ dichas.add(f); hablar('e3-' + f); }
+  if (f === 'gelifica') completar3();
+});
+function completar3(){ if (hecho3) return; hecho3 = true; document.getElementById('sig3').disabled = false; marcarHecho(3); }
+function setHorno(v){ fuerte = v; document.getElementById('h180').setAttribute('aria-pressed', !v); document.getElementById('h240').setAttribute('aria-pressed', v); reiniciar3(); }
+document.getElementById('h180').onclick = () => setHorno(false);
+document.getElementById('h240').onclick = () => setHorno(true);
+document.getElementById('puerta').onclick = () => {
+  const t = +tsl.value;
+  if (hundido) return;
+  if (t < 40){ st3.innerHTML = 'Todavía no ha empezado a subir. Sube la temperatura primero.'; return; }
+  if (t >= 85){ st3.innerHTML = 'Ya ha cuajado y gelificado: ahora sí puedes comprobar la cocción presionando la superficie.'; return; }
+  hundido = true; tsl.dataset.fijo = t; hablar('e3-puerta');
+  st3.innerHTML = '<b>¡Se ha hundido!</b> Al abrir, el horno pierde temperatura y el huevo aún no había cuajado.'; st3.classList.add('alerta');
+  document.querySelectorAll('#fases li').forEach(li => li.classList.remove('on'));
+  animar(p => dibujar3(p), 1500); completar3();
+};
+function reiniciar3(){ hundido = false; dichas = new Set(); tsl.value = 20; document.getElementById('cap3').textContent = 'Molde en el horno'; actualizarFases(); dibujar3(); }
+document.getElementById('rein3').onclick = reiniciar3;
+
+/* ---------- Estación 4: diagnóstico ---------- */
+const casos = [
+  {svg:'bajo', titulo:'Caso 1. Bajo y apelmazado, con miga densa y casi sin alvéolos.', ops:['Se batió poco el huevo con el azúcar','El horno estaba demasiado fuerte','Se abrió la puerta del horno'], ok:0,
+   expl:'Con un batido escaso el huevo no esponja: al añadir la harina se forma una pasta que en el horno se endurece.'},
+  {svg:'hundido', titulo:'Caso 2. Subió bien en el horno, pero de repente se hundió por el centro.', ops:['Se usó harina floja','Se abrió la puerta o se golpeó a medio subir','Se batió demasiado poco'], ok:1,
+   expl:'A medio subir, el huevo aún no ha cuajado. Si el horno pierde temperatura o se golpea el molde, las burbujas dejan de crecer y la masa se hunde.'},
+  {svg:'crudo', titulo:'Caso 3. Muy dorado, casi oscuro por fuera; al cortarlo, crudo en el centro. Al enfriar, se bajó.', ops:['El horno estaba demasiado fuerte','Los huevos estaban templados','Se mezcló con espátula'], ok:0,
+   expl:'Con temperatura excesiva se cuece en exceso por fuera y queda crudo por dentro, así que al salir del horno se baja.'},
+  {svg:'plano', titulo:'Caso 4. El batido estaba en su punto, pero el bizcocho salió plano y compacto.', ops:['Se horneó inmediatamente','Se mezcló la harina con varillas, de forma enérgica','Se tamizó la harina'], ok:1,
+   expl:'Una mezcla excesiva destruye las celdillas de huevo y aire: se produce un amasado en lugar de un esponjado. (Un reposo largo antes de hornear tendría un efecto parecido).'}
+];
+function svgCaso(tipo){
+  const miga = (n, tam, y0, y1, semilla) => { const r = rnd(semilla); let s=''; for(let i=0;i<n;i++){ s += `<circle cx="${50+r()*220}" cy="${y0+r()*(y1-y0)}" r="${tam*(0.6+r()*0.8)}" fill="#fff" fill-opacity=".7" stroke="#353535" stroke-opacity=".25"/>`; } return s; };
+  const base = '<rect x="30" y="150" width="260" height="6" fill="#6B6862"/>';
+  if (tipo==='bajo') return `<svg viewBox="0 0 320 170" role="img" aria-label="Bizcocho bajo y apelmazado">${base}<rect x="40" y="112" width="240" height="38" rx="6" fill="#E4C27E" stroke="#B57A3A" stroke-width="4"/>${miga(14,1.6,118,146,3)}</svg>`;
+  if (tipo==='hundido') return `<svg viewBox="0 0 320 170" role="img" aria-label="Bizcocho hundido en el centro">${base}<path d="M40 150 L40 60 Q160 130 280 60 L280 150 Z" fill="#EBCB86" stroke="#B57A3A" stroke-width="4"/>${miga(40,3.5,80,146,4)}</svg>`;
+  if (tipo==='crudo') return `<svg viewBox="0 0 320 170" role="img" aria-label="Bizcocho dorado fuera y crudo dentro">${base}<path d="M40 150 L40 70 Q160 90 280 70 L280 150 Z" fill="#EBCB86" stroke="#5E3714" stroke-width="12"/><ellipse cx="160" cy="118" rx="70" ry="22" fill="#D6B45A" fill-opacity=".8"/>${miga(20,3,90,142,5)}</svg>`;
+  return `<svg viewBox="0 0 320 170" role="img" aria-label="Bizcocho plano y compacto">${base}<rect x="40" y="104" width="240" height="46" rx="6" fill="#EBCB86" stroke="#B57A3A" stroke-width="4"/>${miga(22,1.8,110,146,6)}</svg>`;
+}
+let casosHechos = false, aciertos = 0, respondidos = 0;
+function montarCasos(){
+  casosHechos = true; aciertos = 0; respondidos = 0;
+  const cont = document.getElementById('casos'); cont.innerHTML = '';
+  document.getElementById('resumen').hidden = true;
+  casos.forEach((c, i) => {
+    const d = document.createElement('div'); d.className = 'caso';
+    d.innerHTML = svgCaso(c.svg) + `<p><b>${c.titulo}</b></p><div class="opciones">${c.ops.map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><div class="expl" hidden></div>`;
+    d.querySelectorAll('.opciones button').forEach(b => b.onclick = () => {
+      if (d.dataset.r) return; d.dataset.r = 1; respondidos++;
+      const j = +b.dataset.j, bien = j === c.ok; if (bien) aciertos++;
+      b.classList.add(bien ? 'ok' : 'ko'); d.querySelectorAll('.opciones button')[c.ok].classList.add('ok');
+      const ex = d.querySelector('.expl'); ex.hidden = false; ex.innerHTML = (bien ? '<b>Correcto.</b> ' : '<b>No es la causa más probable.</b> ') + c.expl;
+      hablar(bien ? 'e4-bien' : 'e4-mal');
+      if (respondidos === casos.length){ const r = document.getElementById('resumen'); r.hidden = false; document.getElementById('marcador').textContent = `Has acertado ${aciertos} de ${casos.length}`; setTimeout(()=>hablar('final'), 1600); }
+    });
+    cont.appendChild(d);
+  });
+}
+document.getElementById('otraVez').onclick = () => { location.reload(); };
+})();
+</script>
+</body>
+</html>

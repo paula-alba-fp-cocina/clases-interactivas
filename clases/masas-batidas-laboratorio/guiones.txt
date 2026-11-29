@@ -1,0 +1,24 @@
+# Guiones de narración del Laboratorio del bizcocho.
+# Formato: identificador|texto. Las líneas que empiezan por # se ignoran.
+# Para regenerar los audios: bash herramientas/generar-audios.sh clases/masas-batidas-laboratorio
+intro|Bienvenido al laboratorio del bizcocho. Vamos a seguir a las protagonistas invisibles de cualquier bizcocho ligero: las burbujas de aire. Verás cómo se forman al batir, cómo se pueden romper al mezclar, y qué les pasa dentro del horno. Pulsa en la primera estación para empezar.
+e1-intro|Estación uno: el batido. Batimos los huevos con el azúcar. El huevo actúa como emulsionante y, mientras batimos, atrapa aire formando infinidad de celdillas microscópicas de huevo, azúcar y aire. Elige la temperatura de los huevos y arrastra el control para batir.
+e1-frio|Has elegido huevos recién sacados de la nevera. Fíjate: montan más despacio y atrapan menos aire. Para un buen batido, los huevos deben estar entre veinte y veinticuatro grados. Sácalos de la nevera unas horas antes.
+e1-escaso|Batido escaso. El huevo todavía no ha esponjado. Si ahora añadimos la harina, formaremos una pasta que en el horno se endurecerá, y el bizcocho saldrá apelmazado. Sigue batiendo.
+e1-correcto|Punto correcto. El batido ha triplicado su volumen, está más claro y espeso, y al levantar las varillas deja un cordón que tarda en desaparecer. Las burbujas son pequeñas y uniformes. Ya podemos pasar a la siguiente estación.
+e1-exceso|Cuidado, te has pasado de batido. Las burbujas se hacen grandes e irregulares y la espuma pierde estabilidad. El bizcocho tampoco subirá bien. Vuelve un poco atrás.
+e2-intro|Estación dos: incorporar la harina. Ahora añadimos la harina floja tamizada. El objetivo es mezclarla rompiendo el menor número posible de celdillas. Elige cómo vas a mezclar.
+e2-envolvente|Movimientos suaves y envolventes con la espátula, de abajo hacia arriba. La harina se reparte y la mayoría de las burbujas sobreviven. Así conservamos la esponjosidad, que aumentará en el horno.
+e2-varillas|Has mezclado fuerte con las varillas. Mira cómo se rompen las celdillas: el aire escapa y la masa se baja. En lugar de un esponjado, tenemos un amasado de huevos y harina. El bizcocho saldrá apelmazado.
+e2-reposo|Has dejado reposar la masa demasiado tiempo antes de hornear. Por el peso de la harina, el aire se va escapando poco a poco de las celdillas. Recuerda: la cocción no puede esperar, hay que hornear inmediatamente.
+e3-intro|Estación tres: en el horno. Sube la temperatura con el termómetro y observa qué les pasa a las burbujas. No abras la puerta antes de tiempo.
+e3-dilata|Con el calor, el aire de las celdillas se dilata. Las burbujas aumentan de volumen y la masa empieza a crecer.
+e3-vapor|A partir de los sesenta grados, más o menos, el agua de la masa empieza a convertirse en vapor. El vapor entra en las burbujas y las expande todavía más. El bizcocho sube con fuerza.
+e3-cuaja|Al seguir subiendo la temperatura, las proteínas del huevo coagulan. Es como si el huevo cuajara alrededor de cada burbuja, dando a la masa la resistencia suficiente para que los alvéolos no se hundan.
+e3-gelifica|Al mismo tiempo, el almidón de la harina absorbe agua, se hincha y gelifica. La estructura queda fijada: ya tenemos la miga esponjosa del bizcocho. Comprueba la cocción presionando la superficie: si vuelve a su posición, está listo.
+e3-puerta|Has abierto la puerta del horno con el bizcocho a medio subir. El horno pierde temperatura de golpe, las burbujas dejan de crecer y, como el huevo aún no había cuajado, la masa se hunde. Este error no tiene arreglo.
+e3-fuerte|El horno está demasiado fuerte. La superficie se cuece y se dora muy deprisa, pero el interior sigue crudo. Al sacarlo del horno, el bizcocho se bajará y no podrá utilizarse.
+e4-intro|Estación cuatro: ¿qué le pasó a este bizcocho? Ahora eres tú quien diagnostica. Observa cada bizcocho y elige la causa más probable.
+e4-bien|¡Correcto! Buen diagnóstico.
+e4-mal|No es la causa más probable. Lee la explicación y sigue con el siguiente caso.
+final|Has terminado el laboratorio del bizcocho. Recuerda la idea clave: un bizcocho ligero es aire atrapado. Lo atrapamos al batir, lo protegemos al mezclar con suavidad, y el horno lo hace crecer y lo fija cuando cuaja el huevo y gelifica el almidón.

@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masas batidas</title>
+<style>
+:root{--bg:#fbf3e6;--card:#fffdf8;--ink:#3b2a1a;--muted:#7a6650;--accent:#e0812e;--accent2:#c8661a;--ok:#3fa66b;--bad:#d9534f;--line:#ead9bf}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;cursor:pointer}
+.app{max-width:1000px;margin:0 auto;padding:12px 16px 28px}
+/* progreso */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.top h1{font-size:18px;margin:0;flex:1 1 220px}
+.prog{display:flex;gap:8px;flex:2 1 420px}
+.seg{flex:1;min-width:0}
+.seg span{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg.cur span{color:var(--accent2)}
+.bar{height:12px;border-radius:8px;background:#efe1c8;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2b84b,#e0812e);border-radius:8px;transition:width .8s}
+/* escenario */
+.stagewrap{position:relative;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 24px rgba(120,80,30,.08)}
+.scenetitle{position:absolute;left:16px;top:12px;font-size:15px;font-weight:800;color:var(--muted);background:rgba(255,253,248,.9);padding:4px 10px;border-radius:10px;z-index:2}
+#stage svg{display:block;width:100%;height:auto}
+.sub{min-height:72px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 18px;font-size:22px;font-weight:650;line-height:1.35;background:#3b2a1a;color:#fff8ec;border-radius:16px;margin-top:10px}
+.sub:empty::before{content:"\00a0"}
+.controls{display:flex;gap:10px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:750;font-size:17px;background:#efe1c8;color:var(--ink)}
+.btn:hover{background:#e7d3b0}
+.btn.main{background:var(--accent);color:#fff}
+.btn.main:hover{background:var(--accent2)}
+/* pregunta */
+.qpanel{margin-top:12px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px}
+.qpanel h2{margin:0 0 14px;font-size:24px;line-height:1.3}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.opt{min-height:84px;border-radius:18px;border:3px solid #e2cfae;background:#fff;font-size:20px;font-weight:700;color:var(--ink);padding:12px 16px;transition:transform .15s,background .3s,border-color .3s}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.ok{background:#e3f6ea;border-color:var(--ok);color:#1f6b41}
+.opt.bad{background:#fbe4e3;border-color:var(--bad);color:#8f2b28;opacity:.75;animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.hint{display:flex;gap:16px;align-items:center;margin-top:14px;padding:12px;border-radius:16px;background:#fff4dd;border:2px dashed #f0c27a;flex-wrap:wrap}
+.hint svg{width:260px;max-width:100%;height:auto;flex:0 0 auto}
+.hint p{margin:0;font-size:19px;font-weight:700;flex:1 1 200px}
+/* simulador */
+.sim{margin-top:12px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.sim.glow{box-shadow:0 0 0 4px rgba(224,129,46,.35)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.row b{min-width:170px;font-size:18px}
+.chip{border:3px solid #e2cfae;background:#fff;border-radius:14px;padding:12px 16px;font-size:18px;font-weight:700;min-width:96px}
+.chip.sel{border-color:var(--accent);background:#fff1df}
+.chip:disabled,.btn:disabled{opacity:.5;cursor:not-allowed}
+.note{font-size:14px;color:var(--muted);margin:8px 0 0;line-height:1.4}
+.result{font-size:18px;font-weight:700;margin:8px 0 0}
+/* inicio */
+.start{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.startcard{max-width:640px;width:100%;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:28px;text-align:center;box-shadow:0 10px 40px rgba(120,80,30,.12)}
+.startcard h1{font-size:30px;margin:6px 0 8px}
+.startcard p{font-size:18px;color:var(--muted);margin:0 0 20px;line-height:1.45}
+.big{display:block;width:100%;min-height:76px;font-size:22px;font-weight:800;border-radius:18px;border:0;margin-top:12px}
+.big.v{background:var(--accent);color:#fff}
+.big.s{background:#efe1c8;color:var(--ink)}
+.lvcard{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,253,248,.96);z-index:5;opacity:0;pointer-events:none;transition:opacity .5s;text-align:center}
+.lvcard.on{opacity:1}
+.lvcard div{font-size:34px;font-weight:850;color:var(--accent2);padding:0 20px}
+.lvcard small{display:block;font-size:22px;color:var(--ink);margin-top:8px}
+[hidden]{display:none!important}
+@media (max-width:600px){.sub{font-size:19px}.qpanel h2{font-size:21px}.opt{font-size:18px;min-height:72px}.row b{min-width:100%}}
+
+/* ===== SVG: aparición sincronizada ===== */
+[data-s]{opacity:0;transition:opacity .7s ease}
+[data-s].on{opacity:1}
+.gone{opacity:0!important;transition:opacity .5s}
+.tb{transform-box:fill-box;transform-origin:center}
+.tbb{transform-box:fill-box;transform-origin:50% 100%}
+.mv{transition:transform 1.3s ease}
+.bub{fill:rgba(255,255,255,.78);stroke:#86b9df;stroke-width:2}
+.lbl{font-weight:750;fill:#3b2a1a}
+rect.mix{transition:fill 1.6s}
+.up{transform:translateY(-36px)}
+.pale rect.mix{fill:#fbe9b9}
+.firm .bub{stroke:#4e86b8;stroke-width:3.5}
+/* animaciones continuas */
+.stir{animation:stir 1s ease-in-out infinite}
+@keyframes stir{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.rise{animation:rise 2.4s ease-in infinite}
+@keyframes rise{0%{transform:translateY(16px);opacity:0}25%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+.fall{animation:fall 1.6s linear infinite}
+@keyframes fall{0%{transform:translateY(-6px);opacity:0}15%{opacity:1}100%{transform:translateY(110px);opacity:0}}
+.pulse{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.grow .bub,.growing{animation:grow 1.8s ease-in-out infinite alternate}
+@keyframes grow{from{transform:scale(1)}to{transform:scale(1.55)}}
+.pop{animation:pop 1.6s ease-out infinite}
+@keyframes pop{0%{transform:scale(1);opacity:1}70%{transform:scale(1.5);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+.flick{animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scaleY(1)}to{transform:scaleY(1.12) scaleX(.94)}}
+.slowspin{animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drip{animation:drip 1.4s ease-in infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+.steam{animation:steam 2.4s ease-out infinite}
+@keyframes steam{0%{transform:translate(0,10px);opacity:0}30%{opacity:.85}100%{transform:translate(8px,-46px);opacity:0}}
+.dissolve{animation:dissolve 2.4s ease-in infinite}
+@keyframes dissolve{0%{transform:scale(1);opacity:1}100%{transform:scale(.1);opacity:0}}
+.float{animation:float 2.6s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(-6px) rotate(-6deg)}to{transform:translateY(6px) rotate(6deg)}}
+.stretch{animation:stretch 1.8s ease-in-out infinite}
+@keyframes stretch{0%,100%{transform:scale(1)}50%{transform:scale(1.06,0.95)}}
+.swing{animation:swing 2.2s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-38deg)}to{transform:rotate(38deg)}}
+.glowp{animation:glowp 1.6s ease-in-out infinite alternate}
+@keyframes glowp{from{opacity:.35}to{opacity:1}}
+.draw{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.confetti{animation:confetti 3s linear infinite}
+@keyframes confetti{0%{transform:translateY(-40px) rotate(0)}100%{transform:translateY(460px) rotate(540deg)}}
+.blink{animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{0%,30%{opacity:0}50%,100%{opacity:1}}
+.crack{animation:crack 3s ease-in-out infinite}
+@keyframes crack{0%,40%{opacity:1}60%,100%{opacity:0}}
+.escape{animation:escape 3s ease-in infinite}
+@keyframes escape{0%,50%{transform:translateY(0);opacity:1}100%{transform:translateY(-60px);opacity:0}}
+.inflate{animation:inflate 2.4s ease-in-out infinite alternate}
+@keyframes inflate{from{transform:scale(.6)}to{transform:scale(1.15)}}
+.harden{animation:harden 2.4s ease-in-out infinite alternate}
+@keyframes harden{from{stroke-width:1.5;stroke:#d8b98a}to{stroke-width:6;stroke:#8a5a2b}}
+/* transiciones por estado */
+.glob{transform-box:fill-box;transform-origin:center;transform:translate(var(--dx),var(--dy));transition:transform 1.6s ease}
+.join .glob{transform:none}
+.links line{transition:opacity 1s}
+.solid .glob{stroke:#b8860b;stroke-width:2.5}
+.melt .glob{transform:scale(1.5);opacity:.45;transition:transform 1.4s,opacity 1.4s}
+.melt .links line{opacity:0}
+.net line{stroke:#d5b583;stroke-width:2;stroke-dasharray:6 6;transition:stroke 1.3s,stroke-width 1.3s,stroke-dasharray 1.3s}
+.net.firm line{stroke:#8a5a2b;stroke-width:5;stroke-dasharray:0}
+.starch ellipse{transform-box:fill-box;transform-origin:center;transition:transform 1.6s,fill 1.6s;fill:#ffffff}
+.starch.swell ellipse{transform:scale(1.8);fill:#fff8de}
+.rise2{transform:scaleY(2.6)}
+.bake{transition:transform 2.6s ease}
+.lift{transform:translateY(-34px)}
+.meetL{transition:transform 1.4s}.meet .meetL{transform:translateX(60px)}
+.meetR{transition:transform 1.4s}.meet .meetR{transform:translateX(-60px)}
+.crust{transition:stroke 1.6s}.crust.baked{stroke:#9a531c}
+.doorOpen{transform:scaleY(.12);transition:transform 1s}
+.sink{transform:translateY(22px) scaleY(.55);transition:transform 1.4s .6s}
+</style>
+</head>
+<body>
+<div class="start" id="start">
+  <div class="startcard">
+    <svg viewBox="0 0 200 110" width="190" aria-hidden="true">
+      <rect x="30" y="40" width="140" height="56" rx="18" fill="#f2c25c"/>
+      <path d="M30,58 C30,30 170,30 170,58" fill="#c97c35"/>
+      <g fill="#fff3d6"><circle cx="60" cy="72" r="6"/><circle cx="95" cy="80" r="8"/><circle cx="130" cy="70" r="5"/><circle cx="150" cy="84" r="4"/><circle cx="78" cy="88" r="4"/></g>
+    </svg>
+    <h1>Masas batidas</h1>
+    <p>Cómo se forma y se estabiliza la espuma y qué pasa en el horno.<br>Tres niveles, preguntas y un reto final.<br><span id="durinfo"></span></p>
+    <button class="big v" id="bVoice">🔊 Empezar con voz</button>
+    <button class="big s" id="bMute">💬 Empezar sin voz (solo subtítulos)</button>
+  </div>
+</div>
+
+<div class="app">
+  <div class="top">
+    <h1>Masas batidas</h1>
+    <div class="prog" id="prog"></div>
+  </div>
+  <div class="stagewrap">
+    <div class="scenetitle" id="stitle"></div>
+    <div id="stage"></div>
+    <div class="lvcard" id="lvcard"><div id="lvtext"></div></div>
+  </div>
+  <div class="sub" id="sub" aria-live="polite"></div>
+
+  <div class="qpanel" id="qpanel" hidden>
+    <h2 id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+    <div class="hint" id="hint" hidden><div id="hintsvg"></div><p id="hinttext"></p></div>
+  </div>
+
+  <div class="sim" id="sim" hidden>
+    <div class="row"><b>1 · Batido</b>
+      <button class="chip" data-k="beat" data-v="poco">Poco</button>
+      <button class="chip" data-k="beat" data-v="casi">Casi</button>
+      <button class="chip" data-k="beat" data-v="cinta">Punto de cinta</button></div>
+    <div class="row"><b>2 · Horno</b>
+      <button class="chip" data-k="temp" data-v="150">150 °C</button>
+      <button class="chip" data-k="temp" data-v="180">180 °C</button>
+      <button class="chip" data-k="temp" data-v="220">220 °C</button></div>
+    <div class="row"><b>3 · ¿Abrir el horno a los pocos minutos?</b>
+      <button class="chip" data-k="open" data-v="si">Sí</button>
+      <button class="chip" data-k="open" data-v="no">No</button></div>
+    <div class="row"><button class="btn main" id="bBake" style="font-size:20px;padding:14px 26px">🔥 Hornear</button>
+      <button class="btn main" id="bSimNext" hidden style="font-size:20px;padding:14px 26px">Continuar ➜</button></div>
+    <p class="result" id="simres"></p>
+    <p class="note">Simulación orientativa: 180 °C es una referencia habitual para una genovesa (muchas recetas usan 170–180 °C). Los resultados de otras temperaturas son cualitativos y no representan medidas experimentales; dependen del molde, el tamaño y el horno.</p>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="bRepeat">↻ Repetir escena</button>
+    <button class="btn" id="bRestart" hidden>⟲ Volver a empezar</button>
+  </div>
+</div>
+
+<script>
+/*DATA*/
+
+/* ================= utilidades de dibujo ================= */
+let uid = 0, seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const f = n => n.toFixed(1);
+const DEFS = `<defs>
+ <linearGradient id="gCake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d27a"/><stop offset="1" stop-color="#eebc55"/></linearGradient>
+ <linearGradient id="gHeat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5532f"/><stop offset=".35" stop-color="#f29a3a"/><stop offset="1" stop-color="#f7d77a"/></linearGradient>
+ <radialGradient id="gAir" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6ebfa"/></radialGradient>
+</defs>`;
+const svg = (inner, vb = '0 0 800 400') => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">${DEFS}${inner}</svg>`;
+const T = (x, y, t, size = 22, anchor = 'middle', fill = '#3b2a1a', w = 750) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}" fill="${fill}" font-weight="${w}">${t}</text>`;
+const S = (k, inner, extra = '') => `<g data-s="${k}" ${extra}>${inner}</g>`;
+function bowlPath(cx, cy, w) { const d = w * .42; return `M${cx - w / 2},${cy} Q${cx - w / 2},${cy + d} ${cx},${cy + d} Q${cx + w / 2},${cy + d} ${cx + w / 2},${cy} Z`; }
+function bowl(cx, cy, w, content = '') {
+  const id = 'c' + (++uid), p = bowlPath(cx, cy, w);
+  return `<clipPath id="${id}"><path d="${p}"/></clipPath><path d="${p}" fill="#e8eef3"/><g clip-path="url(#${id})">${content}</g><path d="${p}" fill="none" stroke="#7d8b96" stroke-width="4"/><ellipse cx="${cx}" cy="${cy}" rx="${w / 2}" ry="9" fill="none" stroke="#7d8b96" stroke-width="4"/>`;
+}
+function bubs(cx, cy, rx, ry, n, rmin, rmax, cls = 'bub') {
+  let s = '';
+  for (let i = 0; i < n; i++) { const a = rnd() * 6.283, r = Math.sqrt(rnd()); s += `<circle class="${cls}" cx="${f(cx + Math.cos(a) * rx * r)}" cy="${f(cy + Math.sin(a) * ry * r)}" r="${f(rmin + rnd() * (rmax - rmin))}"/>`; }
+  return s;
+}
+function mix(cx, cy, w, color, extra = '', nb = 18) {
+  return `<g class="mv" ${extra}><rect class="mix" x="${cx - w / 2}" y="${cy + 20}" width="${w}" height="${w}" fill="${color}"/>${bubs(cx, cy + 20 + w * .14, w * .36, w * .11, nb, 3, 8)}</g>`;
+}
+function whisk(x, y, s = 1, stir = true) {
+  return `<g transform="translate(${x},${y}) scale(${s})"><g class="${stir ? 'stir' : ''}" style="transform-origin:0px -120px">
+  <rect x="-7" y="-128" width="14" height="74" rx="7" fill="#a0673a"/>
+  <g fill="none" stroke="#8e9aa4" stroke-width="3.5"><path d="M-4,-56 C-42,-10 -32,56 0,60 C32,56 42,-10 4,-56"/><path d="M-2,-56 C-20,-10 -16,56 0,60 C16,56 20,-10 2,-56"/><line x1="0" y1="-56" x2="0" y2="60"/></g></g></g>`;
+}
+const egg = (x, y, s = 1) => `<ellipse cx="${x}" cy="${y}" rx="${34 * s}" ry="${44 * s}" fill="#fff7e6" stroke="#c9a77a" stroke-width="3"/>`;
+function sugar(x, y) { let s = ''; const rows = [[-36, 4], [-24, 3], [-12, 2]]; let k = 0; [[0, 5], [1, 4], [2, 3]].forEach(([r, n]) => { for (let i = 0; i < n; i++) { s += `<rect x="${x - n * 9 + i * 18}" y="${y + 18 - r * 17}" width="15" height="15" rx="2" fill="#ffffff" stroke="#c9b28f" stroke-width="2"/>`; } }); return s; }
+const sack = (x, y) => `<path d="M${x - 46},${y + 50} L${x - 40},${y - 30} Q${x - 50},${y - 52} ${x - 26},${y - 50} L${x + 26},${y - 50} Q${x + 50},${y - 52} ${x + 40},${y - 30} L${x + 46},${y + 50} Z" fill="#f4ead6" stroke="#b79c72" stroke-width="3"/>${T(x, y + 12, 'HARINA', 15, 'middle', '#8a6a3c', 800)}`;
+function coilPath(x, y) { let p = []; for (let t = 0; t <= 6 * Math.PI; t += .25) p.push(`${f(x - 30 + t * 3.2 + 11 * Math.cos(t))},${f(y + 11 * Math.sin(t))}`); return 'M' + p.join(' L'); }
+const coil = (x, y, c = '#e0812e') => `<g class="tb float"><path d="${coilPath(x, y)}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/></g>`;
+const badge = (x, y, t, c, size = 20) => { const w = t.length * size * .62 + 36; return `<g><rect x="${x}" y="${y}" rx="18" width="${f(w)}" height="${size * 2}" fill="${c}"/><text x="${f(x + w / 2)}" y="${y + size * 1.36}" text-anchor="middle" fill="#fff" font-weight="850" font-size="${size}">${t}</text></g>`; };
+const flame = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})"><g class="tbb flick"><path d="M0,-42 C22,-16 26,6 0,30 C-26,6 -22,-16 0,-42Z" fill="#f08a3c"/><path d="M0,-14 C10,0 12,10 0,24 C-12,10 -10,0 0,-14Z" fill="#ffd25a"/></g></g>`;
+function zoom(cx, cy, r, content) { const id = 'z' + (++uid); return `<clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><g clip-path="url(#${id})">${content}</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#7d8b96" stroke-width="5"/>`; }
+const thermo = (x, y, h, frac, c) => `<rect x="${x - 10}" y="${y}" width="20" height="${h}" rx="10" fill="#fff" stroke="#7d8b96" stroke-width="3"/><rect x="${x - 5}" y="${y + h - h * frac}" width="10" height="${h * frac}" rx="5" fill="${c}"/><circle cx="${x}" cy="${y + h + 10}" r="16" fill="${c}" stroke="#7d8b96" stroke-width="3"/>`;
+const arrowUp = (x, y, c = '#e0812e') => `<path d="M${x},${y} l0,-60 m-16,18 l16,-18 l16,18" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+const check = (x, y) => `<circle cx="${x}" cy="${y}" r="22" fill="#3fa66b"/><path d="M${x - 10},${y} l7,8 l14,-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+const cross = (x, y) => `<circle cx="${x}" cy="${y}" r="22" fill="#d9534f"/><path d="M${x - 9},${y - 9} l18,18 m0,-18 l-18,18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
+function cakeSide(x, y, w, h, holes = 9) { let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h * .25}" fill="url(#gCake)"/><path d="M${x},${y + h * .3} C${x},${y - h * .25} ${x + w},${y - h * .25} ${x + w},${y + h * .3}" fill="#c97c35"/>`; for (let i = 0; i < holes; i++) s += `<circle cx="${f(x + 20 + rnd() * (w - 40))}" cy="${f(y + h * .45 + rnd() * h * .45)}" r="${f(3 + rnd() * 6)}" fill="#fff3d6"/>`; return s; }
+function lattice(cx, cy) { const pts = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) pts.push([cx - 120 + c * 80 + (r % 2) * 40, cy - 70 + r * 70]); let s = '<g stroke="#b8692a" stroke-width="5" stroke-linecap="round">'; pts.forEach((a, i) => pts.forEach((b, j) => { if (j > i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 95) s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`; })); s += '</g>'; pts.forEach(p => s += `<circle class="bub" cx="${p[0]}" cy="${p[1]}" r="24"/>`); return s; }
+
+/* ================= escenas ================= */
+function scIntro() {
+  return svg(`
+  ${S(1, cakeSide(270, 90, 260, 140, 12) + T(400, 270, 'Una masa batida por dentro', 22), 'data-off="3"')}
+  ${S(2, egg(270, 330, .7) + T(330, 340, '+', 34) + bubs(400, 330, 30, 22, 7, 5, 11) + T(470, 340, '+', 34) + flame(530, 335, .9), 'data-off="3"')}
+  ${S(3, [['1', 'Batir', 200], ['2', 'Horno', 400], ['3', 'Reto', 600]].map(([n, t, x]) => `<circle cx="${x}" cy="170" r="62" fill="#f2b84b"/>${T(x, 190, n, 56, 'middle', '#fff', 900)}${T(x, 280, 'Nivel ' + n, 24)}${T(x, 312, t, 22, 'middle', '#7a6650', 700)}`).join(''))}
+  `);
+}
+function scEspuma() {
+  return svg(`
+  ${S(1, bowl(240, 170, 300, mix(240, 170, 300, '#f7dc97', 'data-at="4:up"')) + T(240, 330, 'Masa batida'), 'data-off="5"')}
+  ${S(3, whisk(240, 120, .9), 'data-off="5"')}
+  ${S(4, arrowUp(420, 250) + T(420, 285, 'más volumen', 18), 'data-off="5"')}
+  ${S(2, `<path d="M330,190 L455,175" stroke="#9aa7b2" stroke-width="3" stroke-dasharray="6 6"/>` + zoom(590, 175, 135, `<rect x="440" y="30" width="300" height="300" fill="#f7dc97"/>` +
+      S(2, `<circle cx="590" cy="170" r="58" fill="url(#gAir)" stroke="#86b9df" stroke-width="3"/>` + T(590, 178, 'aire', 22, 'middle', '#3b82c4'), 'data-off="3"') +
+      S(3, bubs(590, 175, 110, 110, 34, 8, 20)) ) + T(590, 345, 'Aire en burbujas dentro del líquido', 18), 'data-off="5"')}
+  ${S(5, cakeSide(150, 150, 240, 120, 10) + T(270, 320, 'Bizcocho genovés') +
+     [0, 1, 2].map(i => `<g transform="rotate(-8 ${560 + i * 30} ${190 + i * 34})"><rect x="${480 + i * 14}" y="${170 + i * 36}" width="190" height="30" rx="15" fill="#f2c25c" stroke="#c97c35" stroke-width="3"/>${[0, 1, 2, 3, 4, 5].map(j => `<circle cx="${500 + i * 14 + j * 30}" cy="${180 + i * 36}" r="2.5" fill="#fff"/>`).join('')}</g>`).join('') + T(590, 320, 'Bizcochos de soletilla'))}
+  `);
+}
+function scIngred() {
+  return svg(`
+  ${S(1, egg(180, 190, 1.4) + T(180, 300, 'Huevo') + sugar(400, 200) + T(400, 300, 'Azúcar') + sack(620, 190) + T(620, 300, 'Harina'))}
+  ${S(2, `<circle cx="180" cy="190" r="86" fill="none" stroke="#f2b84b" stroke-width="6" class="glowp"/>` + [0, 1, 2, 3, 4].map(i => `<circle class="bub rise" cx="${120 + i * 30}" cy="130" r="${6 + (i % 3) * 3}" style="animation-delay:${i * .45}s"/>`).join('') + T(180, 335, 'atrapa el aire', 18, 'middle', '#7a6650', 700))}
+  ${S(3, [0, 1, 2, 3, 4, 5].map(i => `<rect class="tb dissolve" x="${352 + i * 16}" y="${120 - (i % 2) * 14}" width="10" height="10" fill="#fff" stroke="#c9b28f" stroke-width="2" style="animation-delay:${i * .35}s"/>`).join('') + T(400, 335, 'espuma más estable', 18, 'middle', '#7a6650', 700))}
+  ${S(4, [0, 1, 2, 3, 4, 5, 6].map(i => `<ellipse cx="${560 + (i % 4) * 38}" cy="${100 + Math.floor(i / 4) * 28 + (i % 2) * 6}" rx="11" ry="8" fill="#fff" stroke="#c9b28f" stroke-width="2"/>`).join('') + T(620, 335, 'almidón → estructura', 18, 'middle', '#7a6650', 700))}
+  `);
+}
+function pins(cx, cy, r, colored) {
+  let s = '';
+  for (let i = 0; i < 14; i++) {
+    const a = i / 14 * 6.283, c = Math.cos(a), sn = Math.sin(a);
+    const p = k => `${f(cx + c * k)},${f(cy + sn * k)}`;
+    if (!colored) s += `<path d="M${p(r - 14)} Q${f(cx + Math.cos(a + .08) * (r + 4))},${f(cy + Math.sin(a + .08) * (r + 4))} ${p(r + 20)}" stroke="#b9a58a" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    else s += (`<line x1="${f(cx + c * (r - 16))}" y1="${f(cy + sn * (r - 16))}" x2="${f(cx + c * (r + 2))}" y2="${f(cy + sn * (r + 2))}" stroke="#3b82c4" stroke-width="5" stroke-linecap="round"/><line x1="${f(cx + c * (r + 2))}" y1="${f(cy + sn * (r + 2))}" x2="${f(cx + c * (r + 18))}" y2="${f(cy + sn * (r + 18))}" stroke="#f08a3c" stroke-width="5" stroke-linecap="round"/><circle cx="${f(cx + c * (r + 21))}" cy="${f(cy + sn * (r + 21))}" r="5" fill="#f08a3c"/>`);
+  }
+  return s;
+}
+function scPelicula() {
+  return svg(`
+  ${S(1, bowl(140, 150, 200, `<rect x="40" y="168" width="200" height="200" fill="#f3efe2"/>`) + T(140, 270, 'Clara de huevo', 20))}
+  ${S(2, coil(330, 140) + coil(390, 230, '#d97a2a') + coil(450, 160), 'data-off="3"')}
+  ${S(2, T(390, 310, 'proteínas enrolladas', 18, 'middle', '#7a6650', 700), 'data-off="3"')}
+  ${S(3, `<circle cx="600" cy="195" r="95" fill="url(#gAir)" stroke="#86b9df" stroke-width="3"/>` + pins(600, 195, 95, false), 'data-off="4"')}
+  ${S(4, `<circle cx="600" cy="195" r="95" fill="url(#gAir)" stroke="#86b9df" stroke-width="3"/>` + pins(600, 195, 95, true) + T(600, 202, 'AIRE', 24, 'middle', '#3b82c4', 850) + T(740, 60, 'AGUA', 22, 'middle', '#c8661a', 850))}
+  ${S(5, `<g class="tb stretch"><circle cx="600" cy="195" r="95" fill="none" stroke="#e0812e" stroke-width="9" opacity=".75"/></g>` + T(600, 345, 'película elástica', 20, 'middle', '#c8661a'))}
+  ${S(6, badge(30, 300, 'FÍSICO', '#3b82c4'))}
+  ${S(7, badge(30, 350, 'FISICOQUÍMICO', '#8a5cc7'))}
+  `);
+}
+function scAliados() {
+  return svg(`
+  ${S(1, bowl(210, 150, 260, mix(210, 150, 260, '#fbe6b0', '', 0) + `<g data-at="1:firm">${bubs(210, 200, 90, 24, 16, 5, 10)}</g>`) + [0, 1, 2, 3, 4].map(i => `<rect class="fall" x="${170 + i * 18}" y="40" width="9" height="9" fill="#fff" stroke="#c9b28f" stroke-width="2" style="animation-delay:${i * .3}s"/>`).join('') + T(210, 300, 'Azúcar: espuma más estable', 19))}
+  ${S(2, `<circle cx="70" cy="350" r="26" fill="#fff" stroke="#7a6650" stroke-width="3"/><g class="slowspin" style="transform-origin:70px 350px"><line x1="70" y1="350" x2="70" y2="330" stroke="#d9534f" stroke-width="4" stroke-linecap="round"/></g>` + T(108, 345, 'Si entra demasiado pronto:', 17, 'start', '#3b2a1a', 700) + T(108, 368, 'tarda más en montar', 17, 'start', '#7a6650', 700))}
+  ${S(3, bowl(590, 150, 260, mix(590, 150, 260, '#fbf4e2', '', 0) + `<g>${bubs(590, 200, 90, 24, 8, 6, 10)}</g>` + `<g class="pop">${bubs(560, 190, 40, 16, 5, 6, 10)}</g>`) + `<path class="drip" d="M590,60 C600,76 604,86 590,96 C576,86 580,76 590,60Z" fill="#f5cf3c" stroke="#c9a12a" stroke-width="2"/>` + T(590, 300, 'Grasa: estorba la película', 19), 'data-off="4"')}
+  ${S(4, bowl(590, 150, 260, mix(590, 150, 260, '#fbf4e2', '', 0) + bubs(590, 200, 90, 24, 16, 5, 10)) + [[480, 110], [700, 120], [520, 260], [670, 250]].map(([x, y]) => `<path class="tb pulse" d="M${x},${y - 12} L${x + 4},${y - 4} L${x + 12},${y} L${x + 4},${y + 4} L${x},${y + 12} L${x - 4},${y + 4} L${x - 12},${y} L${x - 4},${y - 4}Z" fill="#f2b84b"/>`).join('') + check(720, 70) + T(590, 300, 'Bol limpio · claras sin yema', 19))}
+  `);
+}
+function scNata() {
+  const bubsN = [[500, 140, 34], [610, 120, 30], [560, 230, 38], [660, 230, 28], [470, 245, 24]];
+  let globs = '', links = '';
+  bubsN.forEach(([x, y, r]) => { const pts = []; for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; const gx = x + Math.cos(a) * (r + 8), gy = y + Math.sin(a) * (r + 8); pts.push([gx, gy]); globs += `<circle class="glob" cx="${f(gx)}" cy="${f(gy)}" r="7" fill="#f5cf3c" stroke="#d8ad22" stroke-width="1.5" style="--dx:${f((rnd() - .5) * 120)}px;--dy:${f((rnd() - .5) * 120)}px"/>`; } pts.forEach((p, i) => { const q = pts[(i + 1) % 8]; links += `<line x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(q[0])}" y2="${f(q[1])}" stroke="#d8ad22" stroke-width="3"/>`; }); });
+  const bubbleSvg = bubsN.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#gAir)" stroke="#86b9df" stroke-width="3"/>`).join('');
+  return svg(`
+  ${S(1, T(170, 90, 'Nata', 24) + bowl(170, 130, 240, mix(170, 130, 240, '#fffaf0', '', 10)))}
+  ${S(2, zoom(570, 190, 150, `<rect x="400" y="30" width="340" height="320" fill="#fffaf0"/>` + bubbleSvg + bubsN.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r + 2}" fill="none" stroke="#e0812e" stroke-width="2.5"/>`).join('') +
+     `<g data-s="3" data-at="3:join,4:solid,5:melt">${globs}<g class="links" style="transition-delay:1.4s">${links}</g></g>`))}
+  ${S(3, T(570, 375, 'La grasa forma una red alrededor del aire', 18))}
+  ${S(4, thermo(80, 250, 80, .2, '#3b82c4') + T(110, 300, 'Fría: grasa', 17, 'start') + T(110, 322, 'cristalizada ✔', 17, 'start', '#3fa66b'))}
+  ${S(5, thermo(250, 250, 80, .9, '#d9534f') + T(280, 300, 'Caliente:', 17, 'start') + T(280, 322, 'red débil ✘', 17, 'start', '#d9534f'))}
+  `);
+}
+function scPunto() {
+  const ribbon = `M230,118 C233,135 227,148 230,158 L206,161 L254,165 L210,169 L250,173`;
+  return svg(`
+  ${S(1, bowl(230, 160, 300, mix(230, 160, 300, '#f2c25c', 'data-at="2:pale up"')), 'data-off="7"')}
+  ${S(1, T(230, 120, '?', 80, 'middle', '#c8661a', 900), 'data-off="2"')}
+  ${S(3, whisk(230, 60, .8, false) + `<path d="${ribbon}" fill="none" stroke="#f7e3a8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" data-at="3:draw"/>` + `<path d="${ribbon}" fill="none" stroke="#e7c770" stroke-width="2" stroke-linecap="round" data-at="3:draw"/>` + T(230, 335, 'Punto de cinta', 22), 'data-off="7"')}
+  ${S(4, `<path d="M590,30 L630,100 L550,100 Z" fill="#f2b84b" stroke="#c8661a" stroke-width="4" stroke-linejoin="round"/>` + T(590, 92, '!', 44, 'middle', '#3b2a1a', 900) + T(700, 75, '¡Batir de más!', 22), 'data-off="7"')}
+  ${S(5, `<path d="M440,190 C430,150 470,130 500,145 C520,120 570,130 565,165 C590,175 580,215 550,215 L455,215 C430,215 425,195 440,190Z" fill="#fffdf6" stroke="#c9b28f" stroke-width="3"/>` + [0, 1, 2].map(i => `<path class="drip" d="M${475 + i * 30},220 c5,8 6,12 0,16 c-6,-4 -5,-8 0,-16z" fill="#86b9df" style="animation-delay:${i * .4}s"/>`).join('') + T(505, 290, 'Claras: sangrado', 19), 'data-off="7"')}
+  ${S(6, `<path d="M630,190 C620,150 660,130 690,145 C710,120 760,130 755,165 C780,175 770,215 740,215 L645,215 C620,215 615,195 630,190Z" fill="#fffaf0" stroke="#c9b28f" stroke-width="3"/>` + [[660, 170, 12], [700, 160, 15], [735, 185, 11], [680, 198, 10], [718, 200, 9]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#f5cf3c" stroke="#d8ad22" stroke-width="2"/>`).join('') + T(695, 290, 'Nata: mantequilla', 19), 'data-off="7"')}
+  ${S(7, lattice(400, 160) + T(400, 300, 'Montar no es meter mucho aire:', 24) + T(400, 335, 'es crear una estructura que lo retenga', 24, 'middle', '#c8661a'))}
+  `);
+}
+function scHarina() {
+  return svg(`
+  ${S(1, bowl(400, 200, 340, mix(400, 200, 340, '#f8e3a6', '', 22)))}
+  ${S(1, `<ellipse cx="400" cy="70" rx="90" ry="20" fill="#f4ead6" stroke="#8e9aa4" stroke-width="4"/><g stroke="#b5bec6" stroke-width="1.5">${[-60, -30, 0, 30, 60].map(d => `<line x1="${400 + d}" y1="54" x2="${400 + d}" y2="86"/>`).join('')}</g>` + [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<circle class="fall" cx="${345 + i * 16}" cy="96" r="3.5" fill="#f4ead6" stroke="#c9b28f" style="animation-delay:${i * .2}s"/>`).join(''), 'data-off="3"')}
+  ${S(1, [[0, 0, 12], [14, -6, 10], [8, 12, 11], [-10, 10, 9]].map(([dx, dy, r]) => `<circle cx="${110 + dx}" cy="${120 + dy}" r="${r}" fill="#f4ead6" stroke="#c9b28f" stroke-width="2"/>`).join('') + T(110, 170, 'grumo', 18), 'data-off="2"')}
+  ${S(2, [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<circle cx="${70 + (i % 3) * 38 + (i * 7) % 11}" cy="${95 + Math.floor(i / 3) * 24}" r="4" fill="#f4ead6" stroke="#c9b28f" stroke-width="1.5"/>`).join('') + T(110, 190, 'sin grumos ✔', 18, 'middle', '#3fa66b'), 'data-off="4"')}
+  ${S(3, `<g class="swing" style="transform-origin:400px 70px"><rect x="394" y="70" width="12" height="150" rx="6" fill="#a0673a"/><ellipse cx="400" cy="250" rx="26" ry="38" fill="#e46a55"/></g>` + `<path d="M300,330 A110,90 0 0,1 300,170" fill="none" stroke="#3fa66b" stroke-width="5" stroke-dasharray="10 8"/><path d="M288,184 L300,166 L314,182" fill="none" stroke="#3fa66b" stroke-width="5" stroke-linecap="round"/>` + T(400, 385, 'Envolvente: de abajo arriba', 20, 'middle', '#3fa66b'))}
+  ${S(4, `<g class="pop">${bubs(680, 170, 50, 40, 6, 8, 16)}</g>` + cross(680, 260) + T(680, 315, '¡Con fuerza no!', 19, 'middle', '#d9534f'))}
+  `);
+}
+function scSube() {
+  return svg(`
+  ${S(1, `<rect x="170" y="40" width="460" height="330" rx="22" fill="#4a3a30"/><rect x="215" y="85" width="370" height="230" rx="14" fill="#2b211b"/><rect x="225" y="95" width="350" height="210" rx="10" fill="#fff4dc" opacity=".14"/>` +
+     `<path class="glowp" d="M235,335 l20,-12 l20,12 l20,-12 l20,12 l20,-12 l20,12 l20,-12 l20,12 l20,-12 l20,12 l20,-12 l20,12 l20,-12 l20,12 l20,-12 l20,12" fill="none" stroke="#ff6a3c" stroke-width="5"/>` +
+     `<rect class="tbb bake" x="312" y="262" width="176" height="36" fill="url(#gCake)" data-at="3:rise2"/>` +
+     `<g class="mv" data-at="3:lift"><g data-at="1:grow">${[[340, 280, 6], [372, 274, 5], [404, 284, 7], [436, 276, 5], [462, 284, 6], [390, 290, 4]].map(([x, y, r]) => `<circle class="bub tb" cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g></g>` +
+     `<path d="M300,240 L310,300 L490,300 L500,240" fill="none" stroke="#9aa7b2" stroke-width="7" stroke-linejoin="round"/>`)}
+  ${S(1, T(715, 150, 'El aire', 19) + T(715, 175, 'se expande', 19, 'middle', '#3b82c4'))}
+  ${S(2, [0, 1, 2].map(i => `<path class="steam" d="M${360 + i * 40},200 c-10,-14 10,-22 0,-36 c-10,-14 10,-22 0,-36" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" style="animation-delay:${i * .6}s"/>`).join('') + T(715, 225, 'Agua → vapor', 19, 'middle', '#3b82c4'))}
+  ${S(3, T(715, 280, '¡Sube!', 26, 'middle', '#c8661a', 850))}
+  ${S(4, badge(640, 50, 'FÍSICO', '#3b82c4'))}
+  `);
+}
+function scFija() {
+  const nodes = []; for (let i = 0; i < 14; i++) nodes.push([150 + rnd() * 220, 70 + rnd() * 240]);
+  let net = ''; nodes.forEach((a, i) => nodes.forEach((b, j) => { if (j > i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 90) net += `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`; }));
+  let st = ''; for (let i = 0; i < 10; i++) st += `<ellipse cx="${f(150 + rnd() * 220)}" cy="${f(80 + rnd() * 220)}" rx="9" ry="6" stroke="#c9b28f" stroke-width="2"/>`;
+  return svg(`
+  ${S(1, zoom(260, 190, 150, `<rect x="100" y="30" width="320" height="320" fill="#f8e2a6"/><g class="net" data-at="2:firm">${net}</g><g class="starch" data-at="3:swell">${st}</g>`) + `<line x1="366" y1="296" x2="440" y2="370" stroke="#7a5230" stroke-width="18" stroke-linecap="round"/>`, 'data-off="6"')}
+  ${S(2, T(440, 100, 'Proteínas: se coagulan', 21, 'start', '#8a5a2b'), 'data-off="6"')}
+  ${S(3, T(440, 140, 'Almidón: se gelatiniza', 21, 'start', '#3b82c4'), 'data-off="6"')}
+  ${S(4, `<rect x="452" y="190" width="44" height="36" rx="6" fill="#7a6650"/><path d="M460,190 v-12 a14,14 0 0,1 28,0 v12" fill="none" stroke="#7a6650" stroke-width="6"/>` + T(510, 216, 'Cambios irreversibles', 21, 'start'), 'data-off="6"')}
+  ${S(5, badge(420, 262, 'Gelatinización: sobre todo física', '#3b82c4', 16) + badge(420, 312, 'Coagulación: fisicoquímica', '#8a5cc7', 16), 'data-off="6"')}
+  ${S(6, `<rect x="240" y="60" width="320" height="270" rx="20" fill="#4a3a30"/><rect x="270" y="90" width="260" height="200" rx="12" fill="#2b211b"/>` +
+     `<g class="tbb" data-at="6:sink"><path d="M330,260 C330,170 470,170 470,260 Z" fill="url(#gCake)"/></g><rect x="320" y="258" width="160" height="10" rx="4" fill="#9aa7b2"/>` +
+     `<g class="tbb" data-at="6:doorOpen"><rect x="262" y="84" width="276" height="212" rx="12" fill="#6b5546" opacity=".85"/><rect x="380" y="100" width="40" height="10" rx="5" fill="#cbb79a"/></g>` + T(400, 370, '¡Si abres pronto, se baja!', 22, 'middle', '#d9534f'))}
+  `);
+}
+function scColor() {
+  return svg(`
+  ${S(1, thermo(110, 70, 200, .95, '#d9534f') + T(110, 330, 'Horno', 19) + thermo(210, 70, 200, .45, '#f2a03a') + T(210, 330, 'Centro', 19), 'data-off="3"')}
+  ${S(2, T(160, 365, 'centro < 100 °C', 19, 'middle', '#c8661a'), 'data-off="3"')}
+  ${S(2, `<rect x="420" y="160" width="330" height="150" rx="34" fill="url(#gCake)"/><path class="crust" d="M432,200 C432,130 738,130 738,200 L738,280 C738,300 432,300 432,280 Z" fill="none" stroke="#e5532f" stroke-width="14" stroke-linejoin="round" data-at="5:baked"/>` + T(585, 245, 'interior', 20, 'middle', '#7a6650') + T(585, 345, 'corteza: más caliente y seca', 19, 'middle', '#c8661a'))}
+  ${S(3, `<g data-at="3:meet"><g class="meetL"><polygon points="80,120 100,108 120,120 120,144 100,156 80,144" fill="#fff" stroke="#c9b28f" stroke-width="3"/></g><g class="meetR"><path d="M240,132 l16,-12 l16,12 l16,-12 l16,12" fill="none" stroke="#8a5cc7" stroke-width="5" stroke-linecap="round"/></g></g>` + T(100, 185, 'azúcar', 17) + T(272, 185, 'proteína', 17), 'data-off="6"')}
+  ${S(3, `<g style="transition:opacity .8s 1.3s"><circle cx="186" cy="245" r="26" fill="#9a531c"/>` + T(186, 300, 'Maillard: nuevas sustancias', 18, 'middle', '#9a531c') + `</g>`)}
+  ${S(4, `<path d="M186,322 C200,342 204,354 186,368 C168,354 172,342 186,322Z" fill="#d98a1a"/>` + T(210, 352, '+ algo de caramelización', 16, 'start', '#7a6650'))}
+  ${S(5, [0, 1, 2].map(i => `<path class="steam" d="M${520 + i * 60},140 c-8,-10 8,-18 0,-28 c-8,-10 8,-18 0,-28" fill="none" stroke="#c97c35" stroke-width="4" stroke-linecap="round" style="animation-delay:${i * .5}s"/>`).join('') + badge(330, 20, 'QUÍMICO', '#d0582a'))}
+  `);
+}
+function scSim() {
+  return svg(`
+  ${S(1, `<rect x="140" y="30" width="520" height="340" rx="24" fill="#4a3a30"/><rect x="185" y="72" width="430" height="250" rx="14" fill="#2b211b"/>` +
+     `<path id="simHeat" d="M205,345 l22,-12 l22,12 l22,-12 l22,12 l22,-12 l22,12 l22,-12 l22,12 l22,-12 l22,12 l22,-12 l22,12 l22,-12 l22,12 l22,-12 l22,12 l22,-12 l22,12" fill="none" stroke="#ff6a3c" stroke-width="5"/>` +
+     `<g id="simCake"></g><rect x="270" y="296" width="260" height="10" rx="4" fill="#9aa7b2"/>`)}
+  ${S(2, `<path d="M280,296 L280,200 C280,170 520,170 520,200 L520,296" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 8" opacity=".8"/>` + T(400, 160, 'objetivo', 18, 'middle', '#fff', 700))}
+  `);
+}
+function scEnd() {
+  const conf = Array.from({ length: 40 }, (_, i) => `<rect class="confetti" x="${f(rnd() * 800)}" y="-20" width="10" height="16" fill="${['#f2b84b', '#e0812e', '#3fa66b', '#3b82c4', '#d9534f', '#8a5cc7'][i % 6]}" style="animation-delay:${f(rnd() * 3)}s;transform-box:fill-box;transform-origin:center"/>`).join('');
+  return svg(`
+  ${S(1, whisk(140, 190, .8) + T(140, 300, 'Batir', 22) + T(140, 328, 'mete aire', 18, 'middle', '#7a6650') +
+     `<path d="M235,180 h60 m-14,-12 l14,12 l-14,12" stroke="#c8661a" stroke-width="5" fill="none" stroke-linecap="round"/>` +
+     `<g transform="translate(400,180) scale(.55) translate(-400,-160)">${lattice(400, 160)}</g>` + T(400, 300, 'Estructura', 22) + T(400, 328, 'lo retiene', 18, 'middle', '#7a6650') +
+     `<path d="M505,180 h60 m-14,-12 l14,12 l-14,12" stroke="#c8661a" stroke-width="5" fill="none" stroke-linecap="round"/>` +
+     flame(660, 185, 1.4) + T(660, 300, 'Horno', 22) + T(660, 328, 'lo expande y lo fija', 18, 'middle', '#7a6650'))}
+  ${S(2, conf)}
+  `);
+}
+/* ---- pistas (bucles cortos) ---- */
+const HV = '0 0 320 160';
+const H = {
+  batidor: () => svg(bowl(110, 80, 150, mix(110, 80, 150, '#f7dc97', '', 8)) + whisk(110, 70, .55) + [0, 1, 2, 3].map(i => `<circle class="bub rise" cx="${215 + i * 20}" cy="110" r="${5 + i % 2 * 3}" style="animation-delay:${i * .5}s"/>`).join(''), HV),
+  huevo: () => svg(egg(110, 85, 1.2) + [0, 1, 2, 3, 4].map(i => `<circle class="bub rise" cx="${170 + i * 24}" cy="110" r="${6 + i % 3 * 3}" style="animation-delay:${i * .4}s"/>`).join(''), HV),
+  pelicula: () => svg(`<circle cx="160" cy="80" r="55" fill="url(#gAir)" stroke="#86b9df" stroke-width="3"/><g class="blink">${pins(160, 80, 55, true)}</g>`, HV),
+  grasa: () => svg(`<path class="drip" d="M160,10 C168,22 171,30 160,38 C149,30 152,22 160,10Z" fill="#f5cf3c"/><g class="pop">${bubs(160, 110, 80, 25, 8, 6, 12)}</g>`, HV),
+  nata: () => { let s = '<circle cx="160" cy="80" r="40" fill="url(#gAir)" stroke="#86b9df" stroke-width="3"/><g class="slowspin" style="transform-origin:160px 80px">'; for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283; s += `<circle cx="${f(160 + Math.cos(a) * 50)}" cy="${f(80 + Math.sin(a) * 50)}" r="9" fill="#f5cf3c" stroke="#d8ad22" stroke-width="2"/>`; } return svg(s + '</g>', HV); },
+  estructura: () => svg(`<g transform="translate(160,80) scale(.45) translate(-400,-160)"><g class="crack">${lattice(400, 160).split('</g>')[0]}</g></g></g>` + `<g class="escape">${[[110, 50], [160, 80], [210, 110]].map(([x, y]) => `<circle class="bub" cx="${x}" cy="${y}" r="11"/>`).join('')}</g>`, HV),
+  envolver: () => svg(bowl(85, 70, 130, mix(85, 70, 130, '#f8e3a6', '', 10)) + check(85, 140) + bowl(235, 70, 130, mix(235, 70, 130, '#f8e3a6', '', 0) + `<g class="pop">${bubs(235, 98, 40, 10, 6, 5, 9)}</g>`) + cross(235, 140), HV),
+  globo: () => svg(`<g class="tb inflate" style="transform-origin:160px 95px"><ellipse cx="160" cy="62" rx="38" ry="46" fill="#7fb6e0"/></g><line x1="160" y1="108" x2="160" y2="120" stroke="#7a6650" stroke-width="3"/>` + flame(160, 140, .6), HV),
+  red: () => { const n = [[90, 40], [150, 30], [220, 50], [110, 100], [180, 90], [240, 120], [140, 140]]; let s = '<g class="harden" style="stroke:#d8b98a">'; n.forEach((a, i) => n.forEach((b, j) => { if (j > i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 90) s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke-linecap="round"/>`; })); return svg(s + '</g>', HV); },
+  cartas: () => svg([['Dorado', 'corteza', 20, true], ['Aire que', 'se expande', 120, false], ['Agua que', 'se evapora', 220, false]].map(([a, b, x, g]) => `<rect x="${x}" y="30" width="86" height="100" rx="12" fill="${g ? '#f2b84b' : '#fff'}" stroke="${g ? '#c8661a' : '#d8c7a8'}" stroke-width="${g ? 5 : 3}" class="${g ? 'glowp' : ''}"/>` + T(x + 43, 75, a, 15) + T(x + 43, 95, b, 15)).join(''), HV),
+};
+
+/* ================= estructura de la clase ================= */
+const LV = ['Bienvenida', 'Nivel 1 · Batir: crear y sostener la espuma', 'Nivel 2 · Del bol al horno', 'Nivel 3 · El reto'];
+const SCENES = [
+  { lv: 0, t: 'Bienvenida', svg: scIntro, lines: [1, 2, 3] },
+  { lv: 1, t: 'Una masa batida es una espuma', svg: scEspuma, lines: [4, 5, 6, 7, 8], q: 9, h: 10, hs: 'batidor' },
+  { lv: 1, t: 'Los ingredientes', svg: scIngred, lines: [11, 12, 13, 14], q: 15, h: 16, hs: 'huevo' },
+  { lv: 1, t: 'La película de cada burbuja', svg: scPelicula, lines: [17, 18, 19, 20, 21, 22, 23], q: 24, h: 25, hs: 'pelicula' },
+  { lv: 1, t: 'Aliados y enemigos', svg: scAliados, lines: [26, 27, 28, 29], q: 30, h: 31, hs: 'grasa' },
+  { lv: 1, t: 'La nata: otra espuma', svg: scNata, lines: [32, 33, 34, 35, 36], q: 37, h: 38, hs: 'nata' },
+  { lv: 1, t: 'El punto justo y el sobrebatido', svg: scPunto, lines: [39, 40, 41, 42, 43, 44, 45], q: 46, h: 47, hs: 'estructura', final: true },
+  { lv: 2, t: 'Incorporar la harina', svg: scHarina, lines: [48, 49, 50, 51], q: 52, h: 53, hs: 'envolver' },
+  { lv: 2, t: 'El bizcocho sube', svg: scSube, lines: [54, 55, 56, 57], q: 58, h: 59, hs: 'globo' },
+  { lv: 2, t: 'La estructura se fija', svg: scFija, lines: [60, 61, 62, 63, 64, 65], q: 66, h: 67, hs: 'red' },
+  { lv: 2, t: 'Color y aroma', svg: scColor, lines: [68, 69, 70, 71, 72], q: 73, h: 74, hs: 'cartas', final: true },
+  { lv: 3, t: 'El reto', svg: scSim, lines: [75, 76, 77], sim: true },
+  { lv: 3, t: 'Final', svg: scEnd, lines: [83, 84], end: true },
+];
+
+/* ================= motor ================= */
+const $ = s => document.querySelector(s);
+const st = { i: 0, voice: true, tok: 0 };
+const player = new Audio();
+function stopAudio() { try { player.pause(); } catch (e) { } }
+let SPEED = 1;
+function wait(ms, t) { ms *= SPEED; return new Promise(r => { const s0 = performance.now(); const iv = setInterval(() => { if (t !== st.tok || performance.now() - s0 >= ms) { clearInterval(iv); r(); } }, 10); }); }
+async function say(n, t) {
+  const L = LINES[n]; if (!L || t !== st.tok) return;
+  $('#sub').textContent = L.text;
+  if (st.voice && AUDIO[n]) {
+    try {
+      player.src = AUDIO[n]; await player.play();
+      await new Promise(r => { const done = () => { clearInterval(iv); player.removeEventListener('ended', done); r(); }; const iv = setInterval(() => { if (t !== st.tok) { stopAudio(); done(); } }, 40); player.addEventListener('ended', done); });
+      return;
+    } catch (e) { /* si el navegador bloquea el audio, seguimos con el tiempo de la frase */ }
+  }
+  await wait(L.dur * 1000 * (st.voice ? 1 : 1.15) + (st.voice ? 0 : 350), t);
+}
+function setStep(k, root = $('#stage')) {
+  root.querySelectorAll('[data-s]').forEach(e => e.classList.toggle('on', +e.dataset.s <= k));
+  root.querySelectorAll('[data-off]').forEach(e => e.classList.toggle('gone', +e.dataset.off <= k));
+  root.querySelectorAll('[data-at]').forEach(e => e.dataset.at.split(',').forEach(p => { const [n, c] = p.split(':'); c.split(' ').forEach(cl => e.classList.toggle(cl, +n <= k)); }));
+}
+function progress() {
+  const sc = SCENES[st.i];
+  $('#prog').innerHTML = [1, 2, 3].map(l => {
+    const all = SCENES.map((s, j) => [s, j]).filter(([s]) => s.lv === l);
+    const done = all.filter(([, j]) => j < st.i).length + (sc.lv === l ? .5 : 0);
+    return `<div class="seg ${sc.lv === l ? 'cur' : ''}"><span>${['', 'Nivel 1 · Espuma', 'Nivel 2 · Horno', 'Nivel 3 · Reto'][l]}</span><div class="bar"><i style="width:${Math.min(100, done / all.length * 100)}%"></i></div></div>`;
+  }).join('');
+}
+async function levelCard(i, t) {
+  const sc = SCENES[i], prev = SCENES[i - 1];
+  if (!prev || prev.lv === sc.lv || sc.lv === 0) return;
+  const [a, b] = LV[sc.lv].split(' · ');
+  $('#lvtext').innerHTML = `${a}<small>${b}</small>`; $('#lvcard').classList.add('on');
+  await wait(2200, t); $('#lvcard').classList.remove('on'); await wait(400, t);
+}
+async function playScene(i, repeat = false) {
+  const t = ++st.tok; stopAudio(); st.i = i; const sc = SCENES[i];
+  uid = 0; seed = 11 + i * 7;
+  $('#stage').innerHTML = sc.svg(); $('#stitle').textContent = sc.t;
+  $('#qpanel').hidden = true; $('#hint').hidden = true; $('#sim').hidden = !sc.sim; $('#bRestart').hidden = !sc.end; $('#sub').textContent = '';
+  setStep(0); progress();
+  if (sc.sim) simInit(repeat);
+  if (!repeat) await levelCard(i, t);
+  for (let k = 0; k < sc.lines.length; k++) { if (t !== st.tok) return; setStep(k + 1); await say(sc.lines[k], t); }
+  if (t !== st.tok) return;
+  if (sc.q) showQuestion(sc, t);
+  else if (sc.sim) simReady();
+  else if (!sc.end) playScene(i + 1);
+}
+function showQuestion(sc, t) {
+  const Q = QUESTIONS[sc.q];
+  $('#qpanel').hidden = false; $('#hint').hidden = true;
+  $('#qtext').textContent = (sc.final ? '⭐ Pregunta final · ' : '') + LINES[sc.q].text;
+  const order = Q.opts.map((o, i) => i).sort(() => Math.random() - .5);
+  $('#opts').innerHTML = order.map(i => `<button class="opt" data-i="${i}">${Q.opts[i]}</button>`).join('');
+  $('#opts').querySelectorAll('.opt').forEach(b => b.onclick = () => answer(b, +b.dataset.i === Q.ok, sc));
+  $('#qpanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  say(sc.q, t);
+}
+async function answer(btn, ok, sc) {
+  const t = ++st.tok; stopAudio();
+  const all = [...$('#opts').querySelectorAll('.opt')];
+  all.forEach(b => b.disabled = true);
+  if (ok) {
+    btn.classList.add('ok'); await say(85, t); if (t !== st.tok) return; await wait(350, t); if (t !== st.tok) return; playScene(st.i + 1);
+  } else {
+    btn.classList.add('bad'); await say(86, t); if (t !== st.tok) return;
+    $('#hintsvg').innerHTML = H[sc.hs](); $('#hinttext').textContent = LINES[sc.h].text; $('#hint').hidden = false;
+    $('#hint').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    await say(sc.h, t);
+    all.forEach(b => { if (!b.classList.contains('bad')) b.disabled = false; });
+  }
+}
+
+/* ================= simulador ================= */
+const sim = { beat: 'casi', temp: '150', open: 'no', ready: false };
+function simInit(repeat) {
+  if (!repeat) Object.assign(sim, { beat: 'casi', temp: '150', open: 'no' });
+  sim.ready = false; $('#simres').textContent = ''; $('#bSimNext').hidden = true;
+  document.querySelectorAll('#sim .chip').forEach(c => { c.classList.toggle('sel', sim[c.dataset.k] === c.dataset.v); c.disabled = true; });
+  $('#bBake').disabled = true; drawCake(.25, '#f3e3b0', false, false, 'cinta');
+}
+function simReady() {
+  sim.ready = true; document.querySelectorAll('#sim .chip').forEach(c => c.disabled = false); $('#bBake').disabled = false;
+  $('#sim').classList.add('glow'); setTimeout(() => $('#sim').classList.remove('glow'), 2500);
+  $('#sim').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function drawCake(h, crust, sunk, raw, beat) {
+  const g = document.getElementById('simCake'); if (!g) return;
+  const base = 296, x0 = 280, x1 = 520, H = 110 * h, top = base - H, dome = Math.max(8, H * .28);
+  const dip = sunk ? H * .45 : 0;
+  const d = `M${x0},${base} L${x0},${top + dome} C${x0},${top - dome * .2} ${400 - 60},${top + dip} 400,${top + dip} C${400 + 60},${top + dip} ${x1},${top - dome * .2} ${x1},${top + dome} L${x1},${base} Z`;
+  seed = 99; let holes = ''; const n = beat === 'cinta' ? 26 : beat === 'casi' ? 14 : 6, rmax = beat === 'cinta' ? 7 : beat === 'casi' ? 5 : 3;
+  for (let i = 0; i < n; i++) { const hx = x0 + 18 + rnd() * (x1 - x0 - 36), hy = top + dome + 6 + rnd() * Math.max(4, H - dome - 14); if (hy < base - 4) holes += `<circle cx="${f(hx)}" cy="${f(hy)}" r="${f(2 + rnd() * rmax)}" fill="#fff3d6" opacity=".9"/>`; }
+  g.innerHTML = `<path d="${d}" fill="#f6d77f" stroke="${crust}" stroke-width="10" stroke-linejoin="round"/>${holes}` + (raw ? `<ellipse cx="400" cy="${f(base - H * .45)}" rx="70" ry="${f(Math.max(6, H * .2))}" fill="#d9b45a" opacity=".85"/>` : '');
+}
+function outcome() {
+  const hb = { poco: .45, casi: .7, cinta: 1 }[sim.beat];
+  const h = hb * (sim.temp === '150' ? .85 : 1);
+  const crust = { '150': '#f1dc9e', '180': '#c27a32', '220': '#4e2c14' }[sim.temp];
+  const msgs = [];
+  if (sim.beat !== 'cinta') msgs.push(78);
+  if (sim.temp === '150') msgs.push(79);
+  if (sim.temp === '220') msgs.push(80);
+  if (sim.open === 'si') msgs.push(81);
+  return { h, crust, sunk: sim.open === 'si', raw: sim.temp === '220', msgs: msgs.length ? msgs : [82], ok: !msgs.length };
+}
+async function bake() {
+  if (!sim.ready) return;
+  const t = ++st.tok; stopAudio(); const o = outcome();
+  document.querySelectorAll('#sim .chip').forEach(c => c.disabled = true); $('#bBake').disabled = true; $('#simres').textContent = '';
+  const heat = document.getElementById('simHeat'); if (heat) heat.setAttribute('stroke', { '150': '#ff9a5c', '180': '#ff6a3c', '220': '#ff2a1a' }[sim.temp]);
+  const T0 = performance.now(), D = 3200;
+  await new Promise(res => {
+    const iv = setInterval(() => step(performance.now()), 30);
+    const step = now => {
+      if (t !== st.tok) { clearInterval(iv); return res(); }
+      const p = Math.min(1, (now - T0) / D);
+      let h = .25 + (o.h - .25) * Math.min(1, p / .7), sunk = false;
+      if (o.sunk && p > .35) { h = o.h * (p < .55 ? 1 : .8); sunk = p >= .55; }
+      const col = p < .6 ? '#f3e3b0' : o.crust;
+      drawCake(h, col, sunk, o.raw && p >= 1, sim.beat);
+      if (p >= 1) { clearInterval(iv); res(); }
+    };
+  });
+  if (t !== st.tok) return;
+  $('#simres').innerHTML = o.msgs.map(n => (o.ok ? '✅ ' : '⚠️ ') + LINES[n].text).join('<br>');
+  for (const n of o.msgs) { await say(n, t); if (t !== st.tok) return; }
+  if (o.ok) { $('#bSimNext').hidden = false; }
+  else { document.querySelectorAll('#sim .chip').forEach(c => c.disabled = false); $('#bBake').disabled = false; }
+}
+document.querySelectorAll('#sim .chip').forEach(c => c.onclick = () => { sim[c.dataset.k] = c.dataset.v; document.querySelectorAll(`#sim .chip[data-k="${c.dataset.k}"]`).forEach(x => x.classList.toggle('sel', x === c)); });
+$('#bBake').onclick = bake;
+$('#bSimNext').onclick = () => playScene(st.i + 1);
+
+/* ================= inicio ================= */
+function start(voice) { st.voice = voice; $('#start').hidden = true; playScene(0); }
+$('#bVoice').onclick = () => start(true);
+$('#bMute').onclick = () => start(false);
+$('#bRepeat').onclick = () => playScene(st.i, true);
+$('#bRestart').onclick = () => playScene(0);
+if (typeof CLASS_MIN !== 'undefined') $('#durinfo').textContent = `Duración aproximada: ${CLASS_MIN} minutos.`;
+progress();
+/* prueba automática de revisión: index.html#autotest (recorre la clase acelerada, sin voz) */
+if (location.hash === '#autotest') {
+  SPEED = 0.01; const pre = document.createElement('pre'); pre.id = 'testlog'; document.body.appendChild(pre); const log = { a: [], push(x) { this.a.push(x); pre.textContent = this.a.join('\n') + '\n[i=' + st.i + ']'; } }; window.onerror = (m) => log.push('ERROR ' + m);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  (async () => {
+    start(false); let bakes = 0;
+    for (let g = 0; g < 3000; g++) {
+      await sleep(40); const sc = SCENES[st.i]; if (g % 50 === 0) log.push('· tick ' + g + ' escena ' + st.i + ' sub=' + $('#sub').textContent.slice(0, 25));
+      if (sc.end && $('#sub').textContent === LINES[84].text) { log.push('FIN OK · escena ' + st.i); break; }
+      if (!$('#qpanel').hidden && sc.q) {
+        const btns = [...$('#opts').querySelectorAll('.opt:not(:disabled)')]; if (!btns.length) continue;
+        const Q = QUESTIONS[sc.q];
+        if (!sc._w) { sc._w = 1; btns.find(b => +b.dataset.i !== Q.ok).click(); await sleep(400); log.push(`escena ${st.i} fallo -> pista visible=${!$('#hint').hidden} dibujo=${$('#hintsvg').innerHTML.length > 200} texto="${$('#hinttext').textContent}"`); continue; }
+        const r = btns.find(b => +b.dataset.i === Q.ok); if (r) { log.push(`escena ${st.i} acierto: ${r.textContent}`); r.click(); }
+        continue;
+      }
+      if (sc.sim && !$('#bBake').disabled) {
+        const combo = bakes === 0 ? ['poco', '150', 'si'] : ['cinta', '180', 'no'];
+        combo.forEach(v => document.querySelector(`#sim .chip[data-v="${v}"]`).click()); bakes++; $('#bBake').click(); log.push('horneado ' + combo.join('/'));
+        for (let w = 0; w < 400 && (!$('#bBake').disabled === false) && $('#bSimNext').hidden; w++) await sleep(50);
+        log.push('  resultado: ' + $('#simres').textContent.replace(/\s+/g, ' ')); continue;
+      }
+      if (sc.sim && !$('#bSimNext').hidden) { $('#bSimNext').click(); continue; }
+    }
+    document.title = 'TEST-DONE';
+  })();
+}
+/* atajo de revisión: index.html#s=ESCENA,PASO muestra una escena sin narración */
+(function () {
+  const m = location.hash.match(/^#s=(\d+),(\d+)/); if (!m) return;
+  const i = +m[1], k = +m[2]; $('#start').hidden = true; st.i = i; uid = 0; seed = 11 + i * 7;
+  $('#stage').innerHTML = SCENES[i].svg(); $('#stitle').textContent = SCENES[i].t; setStep(0); progress();
+  if (SCENES[i].sim) simInit(false);
+  setTimeout(() => setStep(k), 60);
+  const b = location.hash.match(/&b=(\w+),(\d+),(\w+)/);
+  if (b) { Object.assign(sim, { beat: b[1], temp: b[2], open: b[3] }); const o = outcome(); drawCake(o.h, o.crust, o.sunk, o.raw, sim.beat); $('#simres').innerHTML = o.msgs.map(n => LINES[n].text).join('<br>'); }
+})();
+</script>
+</body>
+</html>
