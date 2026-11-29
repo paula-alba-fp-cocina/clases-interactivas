@@ -112,11 +112,28 @@ Formato del guion de niveles: líneas `N. texto *[animación]*`; preguntas `**Pr
 | 2026-11-29 | «Piezas», «Material de base» y «Origen de la idea» unidos en «Mapa del proyecto» (versión anterior: `versiones/FICHA_2026-11-29.md`) | Tener todo localizado en una sola tabla |
 | 2026-11-29 | Pie de la web: «CIFP de Hostelería y Turismo de Cartagena · Departamento de Hostelería y Turismo · Prof.ª Paula de Alba Sabater» | Petición de Paula |
 | 2026-11-29 | Etiquetas del repositorio añadidas; norma de etiquetas en `~/.claude/CLAUDE.md` | Petición de Paula |
+| 2026-11-29 | Añadida «Revisión pendiente» (comparativa desde «Gestión · Skills») | Para retomarla en la próxima sesión |
 
 ## Pendiente
 
 - Aplicar la skill `marca-cifp` a `masas-batidas-niveles`: aplazado por decisión de Paula (2026-11-29), retomar más adelante.
 - El Laboratorio y la portada cargan sus tipografías de Google Fonts: sin internet se ven con letra del sistema.
+
+## Revisión pendiente: avisar a Paula al empezar la próxima sesión
+
+Comparativa hecha por Paula desde el proyecto «Gestión · Skills» (2026-11-29) para ver si la estructura estaba bien diseñada. Nada de esto está aplicado todavía.
+
+**Contradicciones entre las instrucciones y lo que hay**
+
+2. **«Que funcione sin internet»** (paso 5 de `CLAUDE.md`). El README y «Pendiente» dicen que el Laboratorio y la portada descargan tipografías de Google Fonts. Opciones: incluir las tipografías dentro de cada clase o suavizar la instrucción.
+3. **«Con la skill marca-cifp»** (paso 5). `masas-batidas-niveles` está publicada sin ella. Se aplazó a propósito, pero la instrucción no recoge esa excepción.
+4. **Dos formatos de guion.** El Laboratorio usa `guiones.txt` (`id|texto`) con `generar-audios.sh`; Niveles usa `guion.md` con `gen_audio.py` y `build.py`. `CLAUDE.md` solo pide «guion frase a frase», así que una clase nueva podría acabar con un tercer formato. Propuesta: fijar `guion.md` como estándar.
+
+**Riesgo**
+
+5. **`FICHA.md` está publicada en GitHub** (no está en `.gitignore`): deja a la vista la ruta de Drive, las rutas del Mac y los enlaces al material de base del Proyecto ARCE. Los enlaces no se abren sin permiso. Opciones: sacar esos datos a un archivo privado o asumirlo.
+
+**Siguiente paso propuesto:** preparar las correcciones de `CLAUDE.md` para los puntos 2–4 y enseñárselas a Paula antes de aplicarlas (afectan a sus instrucciones). El punto 5 lo decide ella.
 
 ## Lecciones aprendidas
 
